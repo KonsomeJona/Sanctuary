@@ -12,8 +12,6 @@ import com.takohi.sanctuary.managers.PasswordManager
 import com.takohi.sanctuary.managers.VaultManager
 import com.takohi.sanctuary.ui.MainActivity
 import com.takohi.sanctuary.utils.displayAlertDialog
-import kotlinx.android.synthetic.main.fragment_home.*
-import kotlinx.android.synthetic.main.fragment_home.view.*
 
 class HomeFragment : Fragment() {
     private lateinit var prefs: SharedPreferences
@@ -23,11 +21,11 @@ class HomeFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        button_home_setPassword.setOnClickListener {
+        view.findViewById<View>(R.id.button_home_setPassword).setOnClickListener {
             PasswordManager(requireContext()).changePassword()
         }
 
-        button_home_lock.setOnClickListener {
+        view.findViewById<View>(R.id.button_home_lock).setOnClickListener {
             if (prefs.getBoolean("skip_lockVault", false))
                 VaultManager(requireContext()).lock()
             else
@@ -50,7 +48,7 @@ class HomeFragment : Fragment() {
         super.onResume()
 
         // Hide password dialog if password is set
-        view?.cardView_home_password?.visibility = when (PasswordManager(requireContext()).isPasswordSet) {
+        view?.findViewById<View>(R.id.cardView_home_password)?.visibility = when (PasswordManager(requireContext()).isPasswordSet) {
             true -> View.GONE
             else -> View.VISIBLE
         }

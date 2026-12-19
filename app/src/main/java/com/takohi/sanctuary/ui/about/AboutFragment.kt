@@ -11,7 +11,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.takohi.sanctuary.BuildConfig
 import com.takohi.sanctuary.R
-import kotlinx.android.synthetic.main.fragment_about.view.*
+import android.widget.TextView
 
 
 class AboutFragment: Fragment() {
@@ -21,8 +21,8 @@ class AboutFragment: Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         with(view) {
-            textView_about_version.text = BuildConfig.VERSION_NAME
-            button_about_privacyPolicy.setOnClickListener {
+            findViewById<TextView>(R.id.textView_about_version).text = BuildConfig.VERSION_NAME
+            findViewById<View>(R.id.button_about_privacyPolicy).setOnClickListener {
                 val url = getString(R.string.app_privacyPolicyUrl)
                 try {
                     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))

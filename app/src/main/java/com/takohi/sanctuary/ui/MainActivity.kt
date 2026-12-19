@@ -21,12 +21,13 @@ import com.takohi.sanctuary.ui.application.SystemApplicationFragment
 import com.takohi.sanctuary.ui.home.HomeFragment
 import com.takohi.sanctuary.ui.preference.PreferenceFragment
 import com.takohi.sanctuary.ui.restriction.RestrictionFragment
-import kotlinx.android.synthetic.main.activity_main.*
 import android.content.Intent
 
 import android.R.string.no
 import android.net.Uri
 import android.widget.Toast
+import androidx.appcompat.widget.Toolbar
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 
 class MainActivity : AppCompatActivity(), NavigationBarView.OnItemSelectedListener {
@@ -45,14 +46,14 @@ class MainActivity : AppCompatActivity(), NavigationBarView.OnItemSelectedListen
         adminComponentName = SanctuaryDeviceAdminReceiver.componentName(this)
         devicePolicyManager = SanctuaryDeviceAdminReceiver.devicePolicyManager(this)
 
-        setSupportActionBar(toolbar)
+        setSupportActionBar(findViewById<Toolbar>(R.id.toolbar))
         with(supportActionBar!!) {
             setDisplayShowTitleEnabled(false)
             setDisplayHomeAsUpEnabled(false)
         }
 
         // Bottom navigation
-        navigationView_main_bottom.setOnItemSelectedListener(this)
+        findViewById<BottomNavigationView>(R.id.navigationView_main_bottom).setOnItemSelectedListener(this)
 
         loadFragment(HomeFragment())
 

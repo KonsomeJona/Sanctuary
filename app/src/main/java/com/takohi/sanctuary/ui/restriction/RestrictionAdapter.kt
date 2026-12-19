@@ -6,9 +6,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.takohi.sanctuary.R
-import kotlinx.android.synthetic.main.view_restriction.view.*
 
 import java.util.ArrayList
+import android.widget.CheckBox
+import android.widget.TextView
 
 class RestrictionAdapter(private val listener: (Restriction, Boolean) -> Unit) : RecyclerView.Adapter<RestrictionAdapter.ViewHolder>() {
     private val items = ArrayList<Restriction>()
@@ -33,12 +34,12 @@ class RestrictionAdapter(private val listener: (Restriction, Boolean) -> Unit) :
 
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         fun bind(restriction: Restriction, listener: (Restriction, Boolean) -> Unit) = with(itemView) {
-            textView_restriction_name.text = context.getString(restriction.name)
-            textView_restriction_description.text = context.getString(restriction.description)
+            findViewById<TextView>(R.id.textView_restriction_name).text = context.getString(restriction.name)
+            findViewById<TextView>(R.id.textView_restriction_description).text = context.getString(restriction.description)
 
-            checkBox_restriction_enabled.setOnCheckedChangeListener(null) // Prevent old listener to be called when changing isChecked state next
-            checkBox_restriction_enabled.isChecked = restriction.enabled
-            checkBox_restriction_enabled.setOnCheckedChangeListener { buttonView, isChecked ->
+            findViewById<CheckBox>(R.id.checkBox_restriction_enabled).setOnCheckedChangeListener(null) // Prevent old listener to be called when changing isChecked state next
+            findViewById<CheckBox>(R.id.checkBox_restriction_enabled).isChecked = restriction.enabled
+            findViewById<CheckBox>(R.id.checkBox_restriction_enabled).setOnCheckedChangeListener { buttonView, isChecked ->
                 listener(restriction, isChecked)
             }
         }

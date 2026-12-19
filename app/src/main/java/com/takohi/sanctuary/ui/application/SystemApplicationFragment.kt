@@ -16,8 +16,8 @@ import com.takohi.sanctuary.database.SanctuaryDatabase
 import com.takohi.sanctuary.database.SystemApplication
 import com.takohi.sanctuary.database.SystemApplicationDao
 import com.takohi.sanctuary.utils.displayAlertDialog
-import kotlinx.android.synthetic.main.fragment_application.view.*
 import kotlinx.coroutines.launch
+import androidx.recyclerview.widget.RecyclerView
 
 
 class SystemApplicationFragment : Fragment() {
@@ -30,7 +30,7 @@ class SystemApplicationFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        with(view.recyclerView_application) {
+        with(view.findViewById<RecyclerView>(R.id.recyclerView_application)) {
             layoutManager = LinearLayoutManager(context)
             adapter = systemApplicationAdapter
         }

@@ -13,7 +13,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.preference.PreferenceManager
 import com.takohi.sanctuary.R
 import com.takohi.sanctuary.SanctuaryDeviceAdminReceiver
-import kotlinx.android.synthetic.main.fragment_provisioning.*
+import android.widget.TextView
 
 
 class ProvisioningActivity : AppCompatActivity() {
@@ -23,13 +23,13 @@ class ProvisioningActivity : AppCompatActivity() {
 
         setContentView(R.layout.fragment_provisioning)
 
-        textView_provisioning_text.movementMethod = ScrollingMovementMethod()
+        findViewById<TextView>(R.id.textView_provisioning_text).movementMethod = ScrollingMovementMethod()
 
-        button_provisioning_next.setOnClickListener {
+        findViewById<View>(R.id.button_provisioning_next).setOnClickListener {
             setupWorkProfile()
         }
 
-        button_provisioning_uninstall.setOnClickListener {
+        findViewById<View>(R.id.button_provisioning_uninstall).setOnClickListener {
             val intent = Intent(Intent.ACTION_DELETE)
             intent.data = Uri.parse("package:$packageName")
             startActivity(intent)
@@ -37,8 +37,8 @@ class ProvisioningActivity : AppCompatActivity() {
 
         // If was already provisioned in the past, show another message
         if(PreferenceManager.getDefaultSharedPreferences(this).getBoolean("is_provisioned", false)) {
-            layout_setup.visibility = View.GONE
-            layout_provisioning_alreadyProvisioned.visibility = View.VISIBLE
+            findViewById<View>(R.id.layout_setup).visibility = View.GONE
+            findViewById<View>(R.id.layout_provisioning_alreadyProvisioned).visibility = View.VISIBLE
         }
     }
 
@@ -51,8 +51,8 @@ class ProvisioningActivity : AppCompatActivity() {
                 Toast.makeText(this, R.string.provisioning, Toast.LENGTH_LONG).show()
                 finishAffinity()
             } else {
-                layout_setup.visibility = View.GONE
-                layout_provisioning_somethingWrong.visibility = View.VISIBLE
+                findViewById<View>(R.id.layout_setup).visibility = View.GONE
+                findViewById<View>(R.id.layout_provisioning_somethingWrong).visibility = View.VISIBLE
             }
         }
     }

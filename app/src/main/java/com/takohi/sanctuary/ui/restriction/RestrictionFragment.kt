@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.takohi.sanctuary.R
-import kotlinx.android.synthetic.main.fragment_restriction.view.*
+import androidx.recyclerview.widget.RecyclerView
 
 class RestrictionFragment : Fragment() {
     private val restrictionAdapter = RestrictionAdapter(::onRestrictionStateChanged)
@@ -17,7 +17,7 @@ class RestrictionFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        with(view.recyclerView_restriction) {
+        with(view.findViewById<RecyclerView>(R.id.recyclerView_restriction)) {
             layoutManager = LinearLayoutManager(context)
             adapter = restrictionAdapter
         }

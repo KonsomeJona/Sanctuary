@@ -8,7 +8,7 @@ import android.widget.LinearLayout
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import com.takohi.sanctuary.R
-import kotlinx.android.synthetic.main.layout_do_not_show_again.view.*
+import android.widget.CheckBox
 
 
 fun displayAlertDialog(context: Context, titleResId: Int, messageResId: Int, callback: (confirmed: Boolean) -> Unit) {
@@ -28,7 +28,7 @@ fun displayAlertDialog(context: Context, titleResId: Int, messageResId: Int, cal
     builder.setPositiveButton(android.R.string.ok) { dialog, which ->
         preferences.edit {
             // Store if we should still display dialog next time or not
-            putBoolean(doNotShowPreferenceName, view.checkBox_skip.isChecked)
+            putBoolean(doNotShowPreferenceName, view.findViewById<CheckBox>(R.id.checkBox_skip).isChecked)
         }
 
         callback(true)

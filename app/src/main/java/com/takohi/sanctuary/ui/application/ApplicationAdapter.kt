@@ -9,9 +9,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.takohi.sanctuary.R
 import com.takohi.sanctuary.database.Application
 
-import kotlinx.android.synthetic.main.view_application.view.*
 
 import java.util.ArrayList
+import android.widget.CheckBox
+import android.widget.ImageView
+import android.widget.TextView
 
 class ApplicationAdapter(private val listener: (Application, Boolean) -> Unit) : RecyclerView.Adapter<ApplicationAdapter.ViewHolder>() {
     private val items = ArrayList<Application>()
@@ -36,16 +38,16 @@ class ApplicationAdapter(private val listener: (Application, Boolean) -> Unit) :
 
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         fun bind(application: Application, listener: (Application, Boolean) -> Unit) = with(itemView) {
-            textView_application_label.text = application.label
-            textView_application_packageName.text = application.packageName
+            findViewById<TextView>(R.id.textView_application_label).text = application.label
+            findViewById<TextView>(R.id.textView_application_packageName).text = application.packageName
 
-            checkBox_application_visible.setOnCheckedChangeListener(null) // Prevent old listener to be called when changing isChecked state next
-            checkBox_application_visible.isChecked = !application.hidden
-            checkBox_application_visible.setOnCheckedChangeListener { buttonView, isChecked ->
+            findViewById<CheckBox>(R.id.checkBox_application_visible).setOnCheckedChangeListener(null) // Prevent old listener to be called when changing isChecked state next
+            findViewById<CheckBox>(R.id.checkBox_application_visible).isChecked = !application.hidden
+            findViewById<CheckBox>(R.id.checkBox_application_visible).setOnCheckedChangeListener { buttonView, isChecked ->
                 listener(application, !isChecked)
             }
 
-            with(imageView_application_icon) {
+            with(findViewById<ImageView>(R.id.imageView_application_icon)) {
                 try {
                     setImageDrawable(itemView.context.packageManager.getApplicationIcon(application.packageName))
                 } catch(e: PackageManager.NameNotFoundException) {

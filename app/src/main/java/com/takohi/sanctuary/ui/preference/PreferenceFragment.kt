@@ -1,5 +1,8 @@
 package com.takohi.sanctuary.ui.preference
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.preference.Preference
@@ -16,7 +19,12 @@ class PreferenceFragment : PreferenceFragmentCompat() {
         addPreferencesFromResource(R.xml.preferences)
 
         findPreference<SwitchPreferenceCompat>("show_lock_notification")!!.setOnPreferenceChangeListener {
-            _, newValue -> NotificationManager(requireContext()).showLockNotification(newValue as Boolean); true
+            _, newValue ->
+            // Android 13+: the lock notification needs the runtime notification permission
+            if (newValue as Boolean && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                    && requireContext().checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+                requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
+            NotificationManager(requireContext()).showLockNotification(newValue); true
         }
 
         val devicePolicyManager = SanctuaryDeviceAdminReceiver.devicePolicyManager(requireContext())
