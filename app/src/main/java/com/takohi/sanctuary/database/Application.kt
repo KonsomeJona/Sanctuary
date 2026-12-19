@@ -53,7 +53,7 @@ suspend fun synchronizeApplications(context: Context) {
         applications.add(
             Application(
                 packageName = it.packageName,
-                label = it.applicationInfo.loadLabel(packageManager).toString()
+                label = it.applicationInfo?.loadLabel(packageManager)?.toString() ?: it.packageName
             )
         )
     }
