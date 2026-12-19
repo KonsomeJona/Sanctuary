@@ -1,6 +1,8 @@
 package com.takohi.sanctuary.managers
 
+import android.Manifest
 import android.annotation.SuppressLint
+import android.content.pm.PackageManager
 import android.app.NotificationChannel
 import android.app.PendingIntent
 import android.content.Context
@@ -32,6 +34,11 @@ class NotificationManager(val context: Context) {
                     .setContentIntent(pendingIntent)
                     .setOngoing(true)
                     .setVisibility(NotificationCompat.VISIBILITY_PRIVATE) // Will be automatically hidden when profile is locked
+
+            // Android 13+: nothing to show until the user grants the notification permission
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                    && context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+                return
 
             with(NotificationManagerCompat.from(context)) {
                 // notificationId is a unique int for each notification that you must define
