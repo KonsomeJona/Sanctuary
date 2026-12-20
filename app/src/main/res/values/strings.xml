@@ -87,6 +87,7 @@
     <string name="tuto_title">Video tutorial</string>
     <string name="tuto_open">Watch the video tutorial (2 min)</string>
     <string name="tuto_intro">Everything you need in two minutes: create Sanctuary, add your apps, give it its own code, apply the protections and lock it in one tap. The video is stored in the app: it works without Internet.</string>
+    <string name="tuto_github">Watch it online, on the GitHub page</string>
     <string name="tuto_error">This phone cannot play the video.</string>
     <string name="home_go_apps">Manage apps</string>
     <string name="home_go_protections">See protections</string>

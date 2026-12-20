@@ -59,6 +59,9 @@ fun HelpScreen(onBack: () -> Unit, openTutorial: () -> Unit) {
             androidx.compose.material3.FilledTonalButton(openTutorial, Modifier.padding(bottom = 8.dp)) {
                 Text(stringResource(R.string.tuto_open))
             }
+            TextButton({
+                runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/KonsomeJona/Sanctuary#video-tutorial"))) }
+            }) { Text(stringResource(R.string.tuto_github)) }
             SectionTitle(stringResource(R.string.help_faq))
             faq.forEach { (q, a) -> ExplainCard(stringResource(q), stringResource(a)) }
             SectionTitle(stringResource(R.string.help_about))
