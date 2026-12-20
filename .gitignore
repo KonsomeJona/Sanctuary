@@ -19,3 +19,4 @@
 signing.env
 keystore.properties
 google-play-key*.json
+app/release/
