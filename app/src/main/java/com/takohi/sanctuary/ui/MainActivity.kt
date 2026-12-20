@@ -66,6 +66,7 @@ class MainActivity : ComponentActivity() {
             finish(); return
         }
         vault.prefs.edit().putBoolean(Prefs.IS_PROVISIONED, true).apply()
+        com.takohi.sanctuary.core.CrossProfile.installInProfile(this)
         requestedTab = tabFrom(intent)
         enableEdgeToEdge()
         setContent { SanctuaryTheme { App(vault, requestedTab) { requestedTab = null } } }
@@ -115,7 +116,9 @@ private fun App(vault: Vault, requested: Tab?, consumed: () -> Unit) {
     var tab by rememberSaveable { mutableStateOf(requested ?: Tab.HOME) }
     var help by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(requested) { if (requested != null) { tab = requested; help = false; consumed() } }
-    if (help) { HelpScreen(onBack = { help = false }); return }
+    var tutorial by rememberSaveable { mutableStateOf(false) }
+    if (tutorial) { TutorialScreen(onBack = { tutorial = false }); return }
+    if (help) { HelpScreen(onBack = { help = false }, openTutorial = { tutorial = true }); return }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -136,7 +139,7 @@ private fun App(vault: Vault, requested: Tab?, consumed: () -> Unit) {
     ) { pad ->
         val m = Modifier.padding(pad)
         when (tab) {
-            Tab.HOME -> HomeScreen(vault, m, goTo = { tab = it }, openHelp = { help = true })
+            Tab.HOME -> HomeScreen(vault, m, goTo = { tab = it }, openHelp = { help = true }, openTutorial = { tutorial = true })
             Tab.APPS -> AppsScreen(vault, m)
             Tab.PROTECTIONS -> ProtectionsScreen(vault, m)
             Tab.SETTINGS -> SettingsScreen(vault, m)

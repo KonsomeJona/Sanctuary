@@ -2,7 +2,7 @@
 <!-- Généré par tools/sanct-strings.py ; anglais par défaut, français dans values-fr. -->
 <resources>
     <string name="app_name" translatable="false">Sanctuary</string>
-    <string name="app_privacyPolicyUrl" translatable="false">https://konsomejona.github.io/privacy_policy.html</string>
+    <string name="app_privacyPolicyUrl" translatable="false">https://github.com/KonsomeJona/Sanctuary/blob/main/PRIVACY.md</string>
     <string name="app_author" translatable="false">Jonathan Odul</string>
     <string name="toast_locked_hidden">Sanctuary locked: apps are hidden.</string>
     <string name="toast_locked_paused">Sanctuary locked: apps are paused.</string>
@@ -84,6 +84,10 @@
     <string name="home_lock_vs_pw_title">Locking vs. the code: what is the difference?</string>
     <string name="home_lock_vs_pw_body">The code protects the entrance: Android asks for it to open Sanctuary and its apps. Locking goes further: it also hides or pauses the apps so nobody even sees them. Use both for the best protection.</string>
     <string name="home_more_help">More answers in Help</string>
+    <string name="tuto_title">Video tutorial</string>
+    <string name="tuto_open">Watch the video tutorial (2 min)</string>
+    <string name="tuto_intro">Everything you need in two minutes: create Sanctuary, add your apps, give it its own code, apply the protections and lock it in one tap. The video is stored in the app: it works without Internet.</string>
+    <string name="tuto_error">This phone cannot play the video.</string>
     <string name="home_go_apps">Manage apps</string>
     <string name="home_go_protections">See protections</string>
     <string name="prot_intro">Each protection only applies to the apps inside Sanctuary. Your personal space is never affected.</string>

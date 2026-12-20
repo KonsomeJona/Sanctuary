@@ -59,6 +59,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
@@ -307,13 +308,15 @@ fun ProblemIcon(icon: ImageVector, error: Boolean, waiting: Boolean = false) {
 fun SuccessArt() {
     val c = MaterialTheme.colorScheme
     val t = rememberInfiniteTransition(label = "onde")
-    val r by t.animateFloat(0.6f, 1.4f, infiniteRepeatable(tween(1800, easing = FastOutSlowInEasing)), label = "r")
-    val a by t.animateFloat(0.5f, 0f, infiniteRepeatable(tween(1800, easing = FastOutSlowInEasing)), label = "a")
+    // Lus seulement au dessin (graphicsLayer) : l'onde ne recompose pas l'écran à chaque image.
+    val r = t.animateFloat(0.6f, 1.4f, infiniteRepeatable(tween(1800, easing = FastOutSlowInEasing)), label = "r")
+    val a = t.animateFloat(0.5f, 0f, infiniteRepeatable(tween(1800, easing = FastOutSlowInEasing)), label = "a")
     var go by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) { delay(120); go = 1 }
     val s by animateFloatAsState(go.toFloat(), spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow), label = "s")
     Box(Modifier.fillMaxWidth().height(170.dp).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
-        Box(Modifier.size(120.dp).scale(r).alpha(a).clip(CircleShape).background(c.primary))
+        Box(Modifier.size(120.dp).graphicsLayer { scaleX = r.value; scaleY = r.value; alpha = a.value }
+            .clip(CircleShape).background(c.primary))
         Box(Modifier.size(96.dp).scale(s).clip(CircleShape).background(c.primaryContainer), contentAlignment = Alignment.Center) {
             Icon(Icons.Outlined.CheckCircle, null, Modifier.size(56.dp), tint = c.primary)
         }
@@ -324,14 +327,14 @@ fun SuccessArt() {
 @Composable
 fun FindItArt(workTab: String) {
     val c = MaterialTheme.colorScheme
-    val glow by rememberInfiniteTransition(label = "glow").animateFloat(1f, 1.12f,
+    val glow = rememberInfiniteTransition(label = "glow").animateFloat(1f, 1.12f,
         infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "g")
     Column(Modifier.fillMaxWidth().clearAndSetSemantics { }, horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.clip(RoundedCornerShape(50)).background(c.surfaceVariant).padding(4.dp)) {
             Box(Modifier.clip(RoundedCornerShape(50)).padding(horizontal = 16.dp, vertical = 8.dp)) {
                 Text("…", color = c.onSurfaceVariant)
             }
-            Box(Modifier.scale(glow).clip(RoundedCornerShape(50)).background(c.primary).padding(horizontal = 16.dp, vertical = 8.dp)) {
+            Box(Modifier.graphicsLayer { scaleX = glow.value; scaleY = glow.value }.clip(RoundedCornerShape(50)).background(c.primary).padding(horizontal = 16.dp, vertical = 8.dp)) {
                 Text(workTab, color = c.onPrimary, style = MaterialTheme.typography.labelLarge)
             }
         }

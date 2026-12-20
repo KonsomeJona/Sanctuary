@@ -4,7 +4,7 @@ ROOT = sys.argv[1]
 
 FIXED = {
     "app_name": "Sanctuary",
-    "app_privacyPolicyUrl": "https://konsomejona.github.io/privacy_policy.html",
+    "app_privacyPolicyUrl": "https://github.com/KonsomeJona/Sanctuary/blob/main/PRIVACY.md",
     "app_author": "Jonathan Odul",
 }
 
@@ -112,6 +112,10 @@ s("home_lock_vs_pw_title", "Locking vs. the code: what is the difference?", "Ver
 s("home_lock_vs_pw_body", "The code protects the entrance: Android asks for it to open Sanctuary and its apps. Locking goes further: it also hides or pauses the apps so nobody even sees them. Use both for the best protection.",
   "Le code protège l'entrée : Android le demande pour ouvrir Sanctuary et ses apps. Verrouiller va plus loin : les apps sont aussi masquées ou mises en pause, personne ne les voit. Utilise les deux pour la meilleure protection.")
 s("home_more_help", "More answers in Help", "Plus de réponses dans l'Aide")
+s("tuto_title", "Video tutorial", "Tutoriel vidéo")
+s("tuto_open", "Watch the video tutorial (2 min)", "Regarder le tutoriel vidéo (2 min)")
+s("tuto_intro", "Everything you need in two minutes: create Sanctuary, add your apps, give it its own code, apply the protections and lock it in one tap. The video is stored in the app: it works without Internet.", "L'essentiel en deux minutes : créer Sanctuary, ajouter tes apps, lui donner son propre code, appliquer les protections et le verrouiller en un geste. La vidéo est rangée dans l'app : elle marche sans Internet.")
+s("tuto_error", "This phone cannot play the video.", "Ce téléphone ne peut pas lire la vidéo.")
 s("home_go_apps", "Manage apps", "Gérer les apps")
 s("home_go_protections", "See protections", "Voir les protections")
 

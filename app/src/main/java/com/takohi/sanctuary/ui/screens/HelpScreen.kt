@@ -47,7 +47,7 @@ private val faq = listOf(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HelpScreen(onBack: () -> Unit) {
+fun HelpScreen(onBack: () -> Unit, openTutorial: () -> Unit) {
     val ctx = LocalContext.current
     BackHandler(onBack = onBack)
     Scaffold(topBar = {
@@ -56,6 +56,9 @@ fun HelpScreen(onBack: () -> Unit) {
         })
     }) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp)) {
+            androidx.compose.material3.FilledTonalButton(openTutorial, Modifier.padding(bottom = 8.dp)) {
+                Text(stringResource(R.string.tuto_open))
+            }
             SectionTitle(stringResource(R.string.help_faq))
             faq.forEach { (q, a) -> ExplainCard(stringResource(q), stringResource(a)) }
             SectionTitle(stringResource(R.string.help_about))

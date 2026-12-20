@@ -38,6 +38,9 @@ class Policy(
     fun available(sdk: Int = Vault.sdk) = sdk in minSdk..maxSdk
 
     /** Lecture qui ne plante pas si une surcouche du fabricant refuse l'appel. */
+    /** Android a retiré cette règle aux profils personnels sur cette version : on ne la montre pas. */
+    fun retiredHere(sdk: Int = Vault.sdk) = sdk > maxSdk
+
     fun readSafe(v: Vault) = runCatching { read(v) }.getOrDefault(false)
 }
 
@@ -129,7 +132,7 @@ object Policies {
             R.string.p_credentials, R.string.p_credentials_d),
     )
 
-    fun byCategory(): Map<PolicyCategory, List<Policy>> = all.groupBy { it.category }
+    fun byCategory(): Map<PolicyCategory, List<Policy>> = all.filterNot { it.retiredHere() }.groupBy { it.category }
 
     /** Active toutes les protections conseillées disponibles sur cette version d'Android. Renvoie le nombre activé. */
     fun applyRecommended(v: Vault): Int = all.filter { it.recommended && it.available() }

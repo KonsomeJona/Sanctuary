@@ -73,6 +73,8 @@ class SanctuaryDeviceAdminReceiver : DeviceAdminReceiver() {
             }
         }
 
+        com.takohi.sanctuary.core.CrossProfile.installInProfile(context)
+
         // Activé en dernier : le coffre n'apparaît qu'avec ses protections en place.
         devicePolicyManager.setProfileEnabled(componentName)
 

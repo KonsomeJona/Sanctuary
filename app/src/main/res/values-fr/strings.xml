@@ -81,6 +81,10 @@
     <string name="home_lock_vs_pw_title">Verrouiller ou le code : quelle différence ?</string>
     <string name="home_lock_vs_pw_body">Le code protège l\'entrée : Android le demande pour ouvrir Sanctuary et ses apps. Verrouiller va plus loin : les apps sont aussi masquées ou mises en pause, personne ne les voit. Utilise les deux pour la meilleure protection.</string>
     <string name="home_more_help">Plus de réponses dans l\'Aide</string>
+    <string name="tuto_title">Tutoriel vidéo</string>
+    <string name="tuto_open">Regarder le tutoriel vidéo (2 min)</string>
+    <string name="tuto_intro">L\'essentiel en deux minutes : créer Sanctuary, ajouter tes apps, lui donner son propre code, appliquer les protections et le verrouiller en un geste. La vidéo est rangée dans l\'app : elle marche sans Internet.</string>
+    <string name="tuto_error">Ce téléphone ne peut pas lire la vidéo.</string>
     <string name="home_go_apps">Gérer les apps</string>
     <string name="home_go_protections">Voir les protections</string>
     <string name="prot_intro">Chaque protection ne s\'applique qu\'aux apps de Sanctuary. Ton espace personnel n\'est jamais touché.</string>

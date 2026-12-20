@@ -1,10 +1,8 @@
 package com.takohi.sanctuary.ui.screens
 
 import android.Manifest
-import android.app.StatusBarManager
-import android.content.ComponentName
 import android.content.pm.PackageManager
-import android.graphics.drawable.Icon
+import android.content.Intent
 import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -48,7 +46,6 @@ import com.takohi.sanctuary.core.Vault
 import com.takohi.sanctuary.managers.PasswordManager
 import com.takohi.sanctuary.managers.VaultManager
 import com.takohi.sanctuary.policy.Policies
-import com.takohi.sanctuary.receivers.LockTileService
 import com.takohi.sanctuary.ui.Tab
 import com.takohi.sanctuary.ui.components.ConfirmDialog
 import com.takohi.sanctuary.ui.components.ExplainCard
@@ -57,7 +54,7 @@ import com.takohi.sanctuary.ui.components.StatusCard
 
 /** Tableau de bord : état du coffre, bouton de verrouillage, liste de contrôle de sécurité. */
 @Composable
-fun HomeScreen(vault: Vault, modifier: Modifier, goTo: (Tab) -> Unit, openHelp: () -> Unit) {
+fun HomeScreen(vault: Vault, modifier: Modifier, goTo: (Tab) -> Unit, openHelp: () -> Unit, openTutorial: () -> Unit) {
     val ctx = LocalContext.current
     var tick by remember { mutableIntStateOf(0) }
     LifecycleResumeEffect(Unit) { tick++; onPauseOrDispose { } }
@@ -97,19 +94,17 @@ fun HomeScreen(vault: Vault, modifier: Modifier, goTo: (Tab) -> Unit, openHelp: 
                 action = R.string.chk_notifications_action) { notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS) }
         if (Build.VERSION.SDK_INT >= 33)
             CheckItem(false, R.string.chk_tile, R.string.chk_tile_d, action = R.string.chk_tile_action, optional = true) {
-                val sbm = ctx.getSystemService(StatusBarManager::class.java)
-                if (sbm == null) Toast.makeText(ctx, R.string.chk_tile_refused, Toast.LENGTH_LONG).show()
-                else sbm.requestAddTileService(
-                    ComponentName(ctx, LockTileService::class.java), ctx.getString(R.string.tile_lock),
-                    Icon.createWithResource(ctx, R.drawable.baseline_lock_24), ctx.mainExecutor) { r ->
-                    // Codes négatifs = erreur (Android ne relie pas toujours les tuiles d'un profil professionnel).
-                    if (r < 0) Toast.makeText(ctx, R.string.chk_tile_refused, Toast.LENGTH_LONG).show()
-                }
+                // La tuile est celle de la copie personnelle : c'est elle qui demande à Android de l'ajouter.
+                runCatching {
+                    ctx.startActivity(Intent(com.takohi.sanctuary.core.CrossProfile.ACTION_ADD_TILE)
+                        .addCategory(Intent.CATEGORY_DEFAULT).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }.onFailure { Toast.makeText(ctx, R.string.chk_tile_refused, Toast.LENGTH_LONG).show() }
             }
         else
             CheckItem(false, R.string.chk_tile, R.string.chk_tile_d_old, optional = true)
 
         SectionTitle(stringResource(R.string.home_understand))
+        androidx.compose.material3.FilledTonalButton(openTutorial) { Text(stringResource(R.string.tuto_open)) }
         ExplainCard(stringResource(R.string.home_what_title), stringResource(R.string.home_what_body), Icons.Outlined.School)
         ExplainCard(stringResource(R.string.home_lock_vs_pw_title), stringResource(R.string.home_lock_vs_pw_body))
         TextButton(openHelp) { Text(stringResource(R.string.home_more_help)) }

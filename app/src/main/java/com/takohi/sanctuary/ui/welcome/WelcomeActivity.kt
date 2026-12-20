@@ -79,6 +79,7 @@ class WelcomeActivity : ComponentActivity() {
             startActivity(Intent(this, MainActivity::class.java))
             finish(); return
         }
+        com.takohi.sanctuary.core.CrossProfile.installInPersonal(this)
         savedInstanceState?.getString(KEY_STATE)?.let { state = State.valueOf(it) } ?: run { state = diagnose() }
         enableEdgeToEdge()
         setContent {
