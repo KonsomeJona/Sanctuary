@@ -1,141 +1,130 @@
 package com.takohi.sanctuary.ui
 
-import android.app.admin.DevicePolicyManager
-import android.content.*
-import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
-import androidx.fragment.app.Fragment
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import androidx.preference.PreferenceManager
-import com.google.android.material.navigation.NavigationBarView
-import com.takohi.sanctuary.R
-import com.takohi.sanctuary.SanctuaryDeviceAdminReceiver
-import com.takohi.sanctuary.managers.NotificationManager
-import com.takohi.sanctuary.managers.VaultManager
-import com.takohi.sanctuary.ui.about.AboutFragment
-import com.takohi.sanctuary.ui.application.ApplicationFragment
-import com.takohi.sanctuary.ui.application.SystemApplicationFragment
-import com.takohi.sanctuary.ui.home.HomeFragment
-import com.takohi.sanctuary.ui.preference.PreferenceFragment
-import com.takohi.sanctuary.ui.restriction.RestrictionFragment
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
+import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.takohi.sanctuary.R
+import com.takohi.sanctuary.core.Prefs
+import com.takohi.sanctuary.core.Vault
+import com.takohi.sanctuary.managers.VaultManager
+import com.takohi.sanctuary.ui.screens.AppsScreen
+import com.takohi.sanctuary.ui.screens.HelpScreen
+import com.takohi.sanctuary.ui.screens.HomeScreen
+import com.takohi.sanctuary.ui.screens.OnboardingScreen
+import com.takohi.sanctuary.ui.screens.ProtectionsScreen
+import com.takohi.sanctuary.ui.screens.SettingsScreen
+import com.takohi.sanctuary.ui.theme.SanctuaryTheme
 
-import android.R.string.no
-import android.net.Uri
-import android.widget.Toast
-import androidx.appcompat.widget.Toolbar
-import com.google.android.material.bottomnavigation.BottomNavigationView
+enum class Tab(val label: Int, val icon: ImageVector) {
+    HOME(R.string.tab_home, Icons.Outlined.Home),
+    APPS(R.string.tab_apps, Icons.Outlined.Apps),
+    PROTECTIONS(R.string.tab_protections, Icons.Outlined.Shield),
+    SETTINGS(R.string.tab_settings, Icons.Outlined.Settings),
+}
 
-
-class MainActivity : AppCompatActivity(), NavigationBarView.OnItemSelectedListener {
-
-    lateinit var prefs: SharedPreferences
-    private lateinit var adminComponentName: ComponentName
-    private lateinit var devicePolicyManager: DevicePolicyManager
-
-    private var fragment: Fragment? = null
+/** Écran principal, ouvert depuis le coffre (icône avec la mallette). */
+class MainActivity : ComponentActivity() {
+    private val exitReceiver = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) = finishAffinity()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
-
-        prefs = PreferenceManager.getDefaultSharedPreferences(this)
-        adminComponentName = SanctuaryDeviceAdminReceiver.componentName(this)
-        devicePolicyManager = SanctuaryDeviceAdminReceiver.devicePolicyManager(this)
-
-        setSupportActionBar(findViewById<Toolbar>(R.id.toolbar))
-        with(supportActionBar!!) {
-            setDisplayShowTitleEnabled(false)
-            setDisplayHomeAsUpEnabled(false)
+        val vault = Vault(this)
+        if (!vault.isProfileOwner) { // ouvert côté personnel par erreur
+            startActivity(Intent(this, com.takohi.sanctuary.ui.welcome.WelcomeActivity::class.java))
+            finish(); return
         }
+        vault.prefs.edit().putBoolean(Prefs.IS_PROVISIONED, true).apply()
+        enableEdgeToEdge()
+        setContent { SanctuaryTheme { App(vault) } }
+    }
 
-        // Bottom navigation
-        findViewById<BottomNavigationView>(R.id.navigationView_main_bottom).setOnItemSelectedListener(this)
-
-        loadFragment(HomeFragment())
-
+    override fun onResume() {
+        super.onResume()
+        // Ouvrir Sanctuary = avoir passé le code du coffre : on rend les apps (aussi au retour, si un verrouillage
+        // a eu lieu en arrière-plan pendant que cet écran restait en mémoire).
         VaultManager(this).unlock()
-
-        // Show lock notification if enabled in the preferences
-        NotificationManager(this).showLockNotification(prefs.getBoolean("show_lock_notification", false))
     }
 
     override fun onStart() {
         super.onStart()
-        LocalBroadcastManager.getInstance(this).registerReceiver(exitReceiver, IntentFilter("exit"))
+        LocalBroadcastManager.getInstance(this).registerReceiver(exitReceiver, IntentFilter(VaultManager.ACTION_EXIT))
     }
 
     override fun onStop() {
         super.onStop()
         LocalBroadcastManager.getInstance(this).unregisterReceiver(exitReceiver)
     }
+}
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.menu_toolbar, menu)
-        return true
-    }
-
-    override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        return onItemSelected(item.itemId)
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return onItemSelected((item.itemId))
-    }
-
-    private fun onItemSelected(itemId: Int): Boolean {
-        if(itemId == R.id.action_privacyPolicy) {
-            displayPrivacyPolicy()
-            return true
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun App(vault: Vault) {
+    var onboarded by rememberSaveable { mutableStateOf(vault.prefs.getBoolean(Prefs.ONBOARDED, false)) }
+    if (!onboarded) {
+        OnboardingScreen(vault) {
+            vault.prefs.edit().putBoolean(Prefs.ONBOARDED, true).apply()
+            onboarded = true
         }
-
-        val f: Fragment? = when (itemId) {
-            R.id.action_home -> HomeFragment()
-            R.id.action_applications -> ApplicationFragment()
-            R.id.action_restrictions -> RestrictionFragment()
-            R.id.action_systemApplications -> SystemApplicationFragment()
-            R.id.action_settings -> PreferenceFragment()
-            R.id.action_about -> AboutFragment()
-            else -> null
-        }
-
-        return if (f != null) {
-            loadFragment(f)
-            true
-        } else
-            false
+        return
     }
-
-    private fun loadFragment(f: Fragment) {
-        if (fragment != null && fragment!!::class == f::class)
-        // Ignore if same as currently displayed fragment
-            return
-
-        val transaction = supportFragmentManager.beginTransaction()
-        transaction.replace(R.id.frame, f)
-        transaction.commit()
-
-        fragment = f
-    }
-
-    private fun displayPrivacyPolicy() {
-        val privacyPolicyUrl = getString(R.string.app_privacyPolicyUrl)
-
-        try {
-            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(privacyPolicyUrl))
-            startActivity(browserIntent)
-        } catch(e: ActivityNotFoundException) {
-            val text = String.format(getString(R.string.about_privacyPolicy_message), privacyPolicyUrl)
-            Toast.makeText(this, text, Toast.LENGTH_LONG).show()
-        }
-    }
-
-    private val exitReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            finishAffinity()
+    var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
+    var help by rememberSaveable { mutableStateOf(false) }
+    if (help) { HelpScreen(onBack = { help = false }); return }
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(if (tab == Tab.HOME) R.string.app_name else tab.label)) },
+                actions = {
+                    IconButton({ help = true }) { Icon(Icons.AutoMirrored.Outlined.HelpOutline, stringResource(R.string.help_title)) }
+                },
+            )
+        },
+        bottomBar = {
+            NavigationBar {
+                Tab.entries.forEach { t ->
+                    NavigationBarItem(selected = tab == t, onClick = { tab = t },
+                        icon = { Icon(t.icon, null) }, label = { Text(stringResource(t.label)) })
+                }
+            }
+        },
+    ) { pad ->
+        val m = Modifier.padding(pad)
+        when (tab) {
+            Tab.HOME -> HomeScreen(vault, m, goTo = { tab = it }, openHelp = { help = true })
+            Tab.APPS -> AppsScreen(vault, m)
+            Tab.PROTECTIONS -> ProtectionsScreen(vault, m)
+            Tab.SETTINGS -> SettingsScreen(vault, m)
         }
     }
 }

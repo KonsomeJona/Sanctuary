@@ -14,7 +14,7 @@ import androidx.preference.PreferenceManager
 import com.takohi.sanctuary.database.SanctuaryDatabase
 import com.takohi.sanctuary.database.SystemApplication
 import com.takohi.sanctuary.managers.PasswordManager
-import com.takohi.sanctuary.ui.setup.SetupActivity
+import com.takohi.sanctuary.ui.MainActivity
 import kotlinx.coroutines.*
 import java.util.*
 
@@ -39,6 +39,10 @@ class SanctuaryDeviceAdminReceiver : DeviceAdminReceiver() {
 
         devicePolicyManager.setProfileName(componentName, context.getString(R.string.app_name))
         devicePolicyManager.setProfileEnabled(componentName)
+        devicePolicyManager.setOrganizationName(componentName, context.getString(R.string.app_name))
+        // Message montré par Android quand l'utilisateur touche un réglage bloqué par Sanctuary
+        devicePolicyManager.setShortSupportMessage(componentName, context.getString(R.string.support_short))
+        devicePolicyManager.setLongSupportMessage(componentName, context.getString(R.string.support_long))
 
         // Help us to detect if a password is set or not with isActivePasswordSufficient
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S)
@@ -70,19 +74,21 @@ class SanctuaryDeviceAdminReceiver : DeviceAdminReceiver() {
             }
         }
 
-        // TODO move that somewhere else
-        fetchSystemApplications(context)
+        val pending = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try { fetchSystemApplications(context) } finally { pending.finish() }
+        }
 
-        // On SDK >= 26, SetupActivity will be launched with activity intent android.app.action.PROVISIONING_SUCCESSFUL
+        // On SDK >= 26, MainActivity will be launched with activity intent android.app.action.PROVISIONING_SUCCESSFUL
         if(Build.VERSION.SDK_INT < 26) {
-            val launchIntent = Intent(context, SetupActivity::class.java)
+            val launchIntent = Intent(context, MainActivity::class.java)
             launchIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
             context.startActivity(launchIntent)
         }
     }
 
     @SuppressLint("QueryPermissionsNeeded")
-    private fun fetchSystemApplications(context: Context) {
+    private suspend fun fetchSystemApplications(context: Context) {
         // Fetch disabled system apps
         val disabledSystemApplications = ArrayList<SystemApplication>()
         val packageManager = context.packageManager
@@ -105,10 +111,7 @@ class SanctuaryDeviceAdminReceiver : DeviceAdminReceiver() {
             )
         }
 
-        CoroutineScope(Dispatchers.IO).launch {
-            SanctuaryDatabase.getInstance(context).systemApplicationDao()
-                .insertAll(disabledSystemApplications)
-        }
+        SanctuaryDatabase.getInstance(context).systemApplicationDao().insertAll(disabledSystemApplications)
     }
 
     companion object {

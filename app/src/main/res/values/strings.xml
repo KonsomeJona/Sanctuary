@@ -1,133 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Généré par tools/sanct-strings.py ; anglais par défaut, français dans values-fr. -->
 <resources>
     <string name="app_name" translatable="false">Sanctuary</string>
     <string name="app_privacyPolicyUrl" translatable="false">https://konsomejona.github.io/privacy_policy.html</string>
     <string name="app_author" translatable="false">Jonathan Odul</string>
-
-    <string name="intro_welcome">Welcome to Sanctuary</string>
-    <string name="intro_description">Sanctuary is a place of safety where applications run in a complete separate profile and environment.
-        \n\nSee Sanctuary as having a second device, a sandbox where other or same applications from your main profile are also running but using different accounts, networks, settings and data, thus allowing you to:
-        \n\n• Improve privacy protection
-        \n• Run a second instance of an application with different account, settings or network (E.g. VPN)
-        \n• Hide and lock access to applications from people around you
-        \n• Temporarily disable applications and block their background behaviors and much more…
-        \n\nBy continuing, you authorize Sanctuary to create a work profile and becomes its profile owner. We guarantee that no data is being collected or monitored. For more information, read our privacy policy.
-        \n\nPress the next button to setup the profile…
-    </string>
-
-    <string name="intro_somethingWrong_title">Oops! Something went wrong</string>
-    <string name="intro_somethingWrong_message">Seems like you had some troubles setting up Sanctuary. Try again and if the problem keep occurring or you got an error message during the profile provisioning,
-    please refer to our online troubleshooting guide.</string>
-    <string name="intro_somethingWrong_troubleshooting">Open troubleshooting guide</string>
-    <string name="intro_somethingWrong_tryAgain">Try again</string>
-
-    <string name="intro_alreadyProvisioned_title">Sanctuary already setup</string>
-    <string name="intro_alreadyProvisioned_message">It seems like Sanctuary is already setup and running.
-        \n\nTo use Sanctuary, please open the application from the work profile (marked with a briefcase icon).
-        \n\nYou can now safely uninstall Sanctuary application from your personal profile as its sole purpose was to build and setup your work profile. This will not affect the Sanctuary application from your work profile.
-        \n\nTo uninstall Sanctuary from your personal profile, press the uninstall icon.
-        \n\nIf you wish to rebuild Sanctuary again, press the next button.</string>
-    <string name="intro_alreadyProvisioned_uninstall">Uninstall Sanctuary</string>
-
-    <string name="provisioning">Sanctuary is now being setup. Please wait…</string>
-
-    <string name="setup_slide1_title">Sanctuary successfully setup!</string>
-    <string name="setup_slide1_description">Applications inside Sanctuary (work profile) will be marked with a briefcase icon. These applications can neither see nor access applications or data from your personal profile and vice versa.
-        \n\nTo install new applications inside Sanctuary, you must use Google Play Store application from Sanctuary (your work profile marked with a briefcase icon).
-        Applications installed from the Sanctuary\'s Google Play Store will only be available inside Sanctuary and not from your personal profile.
-        \n\nSanctuary can also have its own password, different from your device, in order to unlock and access your applications from this profile.</string>
-
-    <string name="menu_home">Home</string>
-    <string name="menu_applications">Applications</string>
-    <string name="menu_restrictions">Restrictions</string>
-    <string name="menu_systemApplications">Enable System Applications</string>
-    <string name="menu_settings">Settings</string>
-    <string name="menu_privacyPolicy">Privacy Policy</string>
-    <string name="menu_about">About</string>
-
-    <string name="home_password_required">SANCTUARY ACCESS PASSWORD NOT SET
-        \n\nIt is highly recommended to set a password to secure the access to applications inside Sanctuary.</string>
-    <string name="home_password_set">Set Sanctuary access password</string>
-    <string name="home_lock">Hide all applications\nand lock Sanctuary</string>
-    <string name="home_locked">Sanctuary is now locked and applications are hidden.</string>
-    <string name="home_unlocked">Sanctuary and applications are now unlocked.</string>
-    <string name="home_lock_dialog_title">Locking Sanctuary</string>
-    <string name="home_lock_dialog_message">All your applications inside Sanctuary (marked with a briefcase icon) will be hidden so nobody can neither see nor access those.
-    If a password is set for Sanctuary, it will be required in order to unlock and make your applications visible and accessible again.
-    \n\nDo you want to lock Sanctuary?</string>
-
-    <string name="application_header_name">Application</string>
-    <string name="application_header_visible">Visible</string>
-    <string name="application_add">Add a new application</string>
-    <string name="application_dialog_changeApplicationHiddenState_title">Hide Application</string>
-    <string name="application_dialog_changeApplicationHiddenState_message">The application will now be hidden and will no longer be visible from your home screen.
-    Hidden application will also be disabled and will no longer be able to display notifications or process tasks in the background.
-    You can reverse this state anytime you like.
-    \n\nDo you want to hide this application?</string>
-    <string name="application_notPermitted">To disable Chrome, please proceed from Sanctuary\'s setting menu</string>
-    <string name="application_dialog_addApplication_title">Add a new application</string>
-    <string name="application_dialog_addApplication_message">Managed Google Play will now open and allow you to install applications to Sanctuary only.
-    Applications installed from the managed Google Play will only be available from Sanctuary (work profile) and will not appear on your personal profile.
-    \n\nWould you like to continue and open managed Google Play?</string>
-    <string name="application_googlePlayNotFound">Could not open Google Play. Is it hidden or disabled?</string>
-
-    <string name="systemApplication_header_name">System Application</string>
-    <string name="systemApplication_header_enabled">Enabled</string>
-    <string name="systemApplication_dialog_enableSystemApplication_title">Enable System Application</string>
-    <string name="systemApplication_dialog_enableSystemApplication_message">You are going to enable and copy this system application to Sanctuary.
-    Once enabled, you will be able to use this system application from Sanctuary using a different configuration. You will not be able to disable and remove a system application once enabled.
-        \n\nDo you want to enable this system application?
-    </string>
-
-    <string name="restriction_header_name">Restriction</string>
-    <string name="restriction_header_enabled">Enabled</string>
-
-    <string name="restriction_screenCaptureDisabled_name">Screen Capture Disabled</string>
-    <string name="restriction_screenCaptureDisabled_description">Disable screenshot feature when using applications inside Sanctuary.</string>
-    <string name="restriction_cameraDisabled_name">Camera Disabled</string>
-    <string name="restriction_cameraDisabled_description">Camera is disabled and unusable from applications inside Sanctuary.</string>
-    <string name="restriction_disallowCrossProfileCopyPaste_name">Disallow Cross Profile Copy Paste</string>
-    <string name="restriction_disallowCrossProfileCopyPaste_description">Clipboard is not shared between applications in Sanctuary and in your personal profile.</string>
-    <string name="restriction_disallowShareLocation_name">Disallow Share Location</string>
-    <string name="restriction_disallowShareLocation_description">Applications inside Sanctuary are not allowed to access your current location.</string>
-    <string name="restriction_disallowUnmuteMicrophone_name">Disallow Unmute Microphone</string>
-    <string name="restriction_disallowUnmuteMicrophone_description">Applications inside Sanctuary are not able to access your microphone and record audio.</string>
-    <string name="restriction_disallowDebuggingFeatures_name">Disallow Debugging Features</string>
-    <string name="restriction_disallowDebuggingFeatures_description">Sanctuary and its data are not accessible via debugging features or ADB using developer mode.</string>
-    <string name="restriction_disallowInstallApps_name">Disallow Install Applications</string>
-    <string name="restriction_disallowInstallApps_description">No applications can be installed inside Sanctuary.</string>
-    <string name="restriction_disallowUninstallApps_name">Disallow Uninstall Applications</string>
-    <string name="restriction_disallowUninstallApps_description">No applications can be uninstalled inside Sanctuary.</string>
-
-    <string name="preference_category_general">General</string>
-    <string name="preference_lockNotification_title">Show Lock Sanctuary notification</string>
-    <string name="preference_lockNotification_summary">Display an ongoing notification in your status bar allowing you to quickly lock Sanctuary and hide applications.</string>
-    <string name="preference_enableChrome_title">Disable Google Chrome</string>
-    <string name="preference_enableChrome_summary">Disable and hide Chrome from Sanctuary. This might cause Sanctuary to become unstable and crash. Please proceed with caution.</string>
-
-    <string name="preference_category_password">Password</string>
-    <string name="preference_changePassword_title">Change Sanctuary\'s password</string>
-    <string name="preference_clearPassword_title">Clear/Remove Sanctuary\'s password</string>
-
-    <string name="preference_category_reset">Reset options</string>
-    <string name="preference_wipeProfile_title">Wipe and Destroy Sanctuary</string>
-    <string name="preference_wipe_dialog_title">Wipe Sanctuary</string>
-    <string name="preference_wipe_dialog_message">Sanctuary will be wiped and destroyed. All applications and data inside Sanctuary are also be removed and deleted.\n\nDo you want to continue?</string>
-
-    <string name="notification_channel_name">General</string>
-    <string name="notification_lock_title">Lock Sanctuary</string>
-    <string name="notification_lock_text">Tap to lock Sanctuary and hide all applications.</string>
-
-    <string name="reset_password_success">Sanctuary\'s password has been cleared and reset.</string>
-    <string name="reset_password_error">Could not reset Sanctuary\'s password.</string>
-
-    <string name="about_version">Version</string>
-    <string name="about_website">https://github.com/KonsomeJona/</string>
-    <string name="about_privacyPolicy">Privacy Policy</string>
-    <string name="about_privacyPolicy_message">No browser found in the profile.\nView our privacy policy at the following URL:\n%1$s</string>
-    <string name="about_footnote">
-        For any problem or suggestion:\nhttps://github.com/KonsomeJona/Sanctuary
-        \n\nApplication\'s icon made by Freepik from Flaticon is licensed by CC 3.0 BY.</string>
-
-    <string name="dialog_doNotShowAgain">Do not show again</string>
-    <string name="unknown">Unknown</string>
+    <string name="toast_locked_hidden">Sanctuary locked: apps are hidden.</string>
+    <string name="toast_locked_paused">Sanctuary locked: apps are paused.</string>
+    <string name="toast_unlocked">Sanctuary is open: your apps are back.</string>
+    <string name="notif_channel">Quick lock</string>
+    <string name="notif_lock_title">Lock Sanctuary</string>
+    <string name="notif_lock_text">Tap to hide your Sanctuary apps and lock it.</string>
+    <string name="support_short">Blocked by Sanctuary. Open Sanctuary &gt; Protections to change it.</string>
+    <string name="support_long">This setting is controlled by Sanctuary, the app that manages this private space. Open Sanctuary (icon with a briefcase), go to Protections and switch the matching option off.</string>
+    <string name="tile_lock">Lock Sanctuary</string>
+    <string name="tile_locked">Sanctuary locked</string>
+    <string name="reset_password_success">The Sanctuary code has been removed.</string>
+    <string name="reset_password_error">Could not remove the code. On Android 7 this is not possible; otherwise try again after unlocking Sanctuary once.</string>
+    <string name="confirm">Continue</string>
+    <string name="optional">optional</string>
+    <string name="never">Never</string>
+    <string name="off">Off</string>
+    <string name="minutes">%1$d min</string>
+    <string name="system_default">System default</string>
+    <string name="saved">Saved</string>
+    <string name="save">Save</string>
+    <string name="a11y_expand">Show details</string>
+    <string name="a11y_collapse">Hide details</string>
+    <string name="a11y_done">Done</string>
+    <string name="a11y_todo">To do</string>
+    <string name="a11y_back">Back</string>
+    <string name="w_p1_title">A second phone inside your phone</string>
+    <string name="w_p1_body">Sanctuary creates a separate, private space on this phone, built on Android\'s \"work profile\".\n\nApps you put in it have their own accounts, their own data and their own settings. They cannot see your personal apps, photos or files, and your personal apps cannot see them.</string>
+    <string name="w_p2_title">Hide and lock in one tap</string>
+    <string name="w_p2_body">• Give Sanctuary its own code, different from your phone\'s.\n• One tap hides (or pauses) every app inside, and locks the space.\n• Open Sanctuary again to bring them back.\n• Quick button in the notification shade and an automatic re-lock timer.</string>
+    <string name="w_p3_title">26 protections, explained</string>
+    <string name="w_p3_body">Block the camera, microphone or location for the apps inside, stop copy-paste between the two spaces, hide notification content on the lock screen, force a VPN, and more.\n\nEach option says in plain words what it does and what it may break.</string>
+    <string name="w_p4_title">Your privacy</string>
+    <string name="w_p4_body">Sanctuary does not even have the Internet permission: nothing leaves your phone.\n\nBy tapping \"Create my Sanctuary\", you let Android create the work profile and make Sanctuary its manager. Sanctuary only manages that profile: it has no access to your personal profile.\n\nYou can delete everything at any time from Settings.</string>
+    <string name="w_step">Step %1$d of %2$d</string>
+    <string name="w_back">Back</string>
+    <string name="w_next">Next</string>
+    <string name="w_create">Create my Sanctuary</string>
+    <string name="w_blocked_title">Sanctuary cannot be created here</string>
+    <string name="w_blocked_existing">This phone already has a work profile (for example the one from your company). Android allows only one, so Sanctuary cannot add a second one.\n\nNothing has been changed on your phone. To use Sanctuary, the existing work profile would first have to be removed, which you should only do if it is not needed by your employer.</string>
+    <string name="w_blocked_device">Android refuses to create a work profile on this device. Some manufacturers disable it, and it is unavailable on phones managed by an organisation.\n\nNothing has been changed on your phone.</string>
+    <string name="w_uninstall">Uninstall this copy</string>
+    <string name="w_already_title">Sanctuary is ready</string>
+    <string name="w_already_body">Your Sanctuary already exists. Open it from the app icon marked with a small briefcase (in the \"Work\" tab of your app drawer on most phones).\n\nThis copy, in your personal space, was only needed to create it. You can uninstall it: the Sanctuary inside the private space stays.</string>
+    <string name="w_failed_title">The creation did not finish</string>
+    <string name="w_failed_body">Android stopped before the end. Common reasons: the creation was cancelled, the phone has no Google Play services, or there is not enough storage.\n\nNothing has been changed. You can try again.</string>
+    <string name="w_try_again">Try again</string>
+    <string name="w_started_title">Almost done</string>
+    <string name="w_started_body">Android is finishing the creation. Sanctuary will open by itself inside the private space in a few seconds.</string>
+    <string name="w_close">Close</string>
+    <string name="ob_title">Your Sanctuary is ready</string>
+    <string name="ob_body">You are now inside your private space. Here is how to find your way around.</string>
+    <string name="ob_badge_title">The briefcase badge</string>
+    <string name="ob_badge_body">Every app inside Sanctuary shows a small briefcase on its icon. On most phones they are grouped in a \"Work\" tab of the app drawer, with a switch to turn the whole space off.</string>
+    <string name="ob_apps_title">Adding apps</string>
+    <string name="ob_apps_body">Open the Play Store marked with the briefcase and install apps as usual: they will only exist inside Sanctuary. From Android 9, you can also copy an app you already have, without downloading it again (Apps tab).</string>
+    <string name="ob_next_title">Three things to do now</string>
+    <string name="ob_next_body">1. Give Sanctuary its own code (Home &gt; checklist).\n2. Apply the recommended protections in one tap.\n3. Choose how locking works: hide the apps or pause them (Settings).</string>
+    <string name="ob_start">Let\'s go</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_apps">Apps</string>
+    <string name="tab_protections">Protections</string>
+    <string name="tab_settings">Settings</string>
+    <string name="help_title">Help</string>
+    <string name="home_open_title">Sanctuary is open</string>
+    <string name="home_open_body_hide">Your private apps are visible. Locking hides them all and locks this space with its code.</string>
+    <string name="home_open_body_suspend">Your private apps are usable. Locking pauses them (greyed out, no notifications) and locks this space with its code.</string>
+    <string name="home_lock_now">Lock now</string>
+    <string name="lock_dialog_title">Lock Sanctuary?</string>
+    <string name="lock_dialog_body_hide">Every app inside Sanctuary will disappear from your screen and stop running. To bring them back, open Sanctuary again.</string>
+    <string name="lock_dialog_body_suspend">Every app inside Sanctuary will be paused: still visible but greyed out, they cannot open or send notifications. To resume them, open Sanctuary again.</string>
+    <string name="lock_dialog_no_password">Sanctuary has no code yet: anyone holding your phone could open it again. Set a code first for real protection.</string>
+    <string name="home_checklist">Security checklist</string>
+    <string name="home_checklist_intro">A few steps make your Sanctuary much safer.</string>
+    <string name="chk_password">A code for Sanctuary</string>
+    <string name="chk_password_d">A code different from your phone\'s, asked each time you open this space.</string>
+    <string name="chk_password_action">Set the code</string>
+    <string name="chk_recommended">Recommended protections</string>
+    <string name="chk_recommended_d">No screenshots, no copy-paste to the personal side, hidden notification content, and other options that rarely get in the way.</string>
+    <string name="chk_recommended_count">%1$d of %2$d active</string>
+    <string name="chk_recommended_action">Apply the recommended protections</string>
+    <string name="chk_recommended_done">%1$d protection(s) turned on.</string>
+    <string name="chk_notifications">Notifications allowed</string>
+    <string name="chk_notifications_d">Needed for the quick-lock notification.</string>
+    <string name="chk_notifications_action">Allow</string>
+    <string name="chk_tile">Quick-lock tile</string>
+    <string name="chk_tile_d">Add a \"Lock Sanctuary\" button to your quick settings.</string>
+    <string name="chk_tile_d_old">Pull down the quick settings, tap the pencil and drag \"Lock Sanctuary\" into place.</string>
+    <string name="chk_tile_action">Add the tile</string>
+    <string name="home_understand">Understand</string>
+    <string name="home_what_title">What is Sanctuary, exactly?</string>
+    <string name="home_what_body">Sanctuary is the manager of an Android work profile: a second space on your phone with its own apps, accounts and data. Android itself keeps the two spaces apart; Sanctuary lets you lock that space, choose what its apps may do, and explains each option.</string>
+    <string name="home_lock_vs_pw_title">Locking vs. the code: what is the difference?</string>
+    <string name="home_lock_vs_pw_body">The code protects the entrance: Android asks for it to open Sanctuary and its apps. Locking goes further: it also hides or pauses the apps so nobody even sees them. Use both for the best protection.</string>
+    <string name="home_more_help">More answers in Help</string>
+    <string name="home_go_apps">Manage apps</string>
+    <string name="home_go_protections">See protections</string>
+    <string name="prot_intro">Each protection only applies to the apps inside Sanctuary. Your personal space is never affected.</string>
+    <string name="prot_recommended">Recommended</string>
+    <string name="prot_needs_android">Needs Android %1$s</string>
+    <string name="prot_error">Android refused this change: %1$s</string>
+    <string name="cat_privacy">Privacy</string>
+    <string name="cat_privacy_intro">What the apps inside Sanctuary can see and record.</string>
+    <string name="cat_sharing">Sharing between the two spaces</string>
+    <string name="cat_sharing_intro">What may cross between Sanctuary and your personal space.</string>
+    <string name="cat_lockscreen">Lock screen</string>
+    <string name="cat_lockscreen_intro">What shows while the phone is locked and how Sanctuary unlocks.</string>
+    <string name="cat_apps">Apps and accounts</string>
+    <string name="cat_apps_intro">Who may add, remove or inspect apps inside Sanctuary.</string>
+    <string name="p_camera">Block the camera</string>
+    <string name="p_camera_d">Apps inside Sanctuary cannot take photos or videos.</string>
+    <string name="p_camera_c">Video calls and QR-code scanning inside Sanctuary stop working.</string>
+    <string name="p_microphone">Block the microphone</string>
+    <string name="p_microphone_d">Apps inside Sanctuary cannot record sound.</string>
+    <string name="p_microphone_c">Calls and voice messages from Sanctuary apps will be silent.</string>
+    <string name="p_location">Hide my location</string>
+    <string name="p_location_d">Apps inside Sanctuary cannot know where you are.</string>
+    <string name="p_location_c">Maps, delivery and weather apps inside Sanctuary lose your position.</string>
+    <string name="p_screenshots">Block screenshots</string>
+    <string name="p_screenshots_d">No screenshot or screen recording of Sanctuary apps; their preview is also blank in the recent-apps list.</string>
+    <string name="p_screenshots_c">You will not be able to screenshot a Sanctuary app yourself either.</string>
+    <string name="p_contentCapture">Block screen analysis</string>
+    <string name="p_contentCapture_d">The system assistant cannot read what Sanctuary apps display (for example \"what\'s on my screen\" features).</string>
+    <string name="p_contentSuggestions">Block smart suggestions</string>
+    <string name="p_contentSuggestions_d">The system does not build suggestions (text, actions) from what you do in Sanctuary.</string>
+    <string name="p_autofill">Block autofill</string>
+    <string name="p_autofill_d">Password managers and autofill services cannot read or fill fields in Sanctuary apps.</string>
+    <string name="p_autofill_c">You will type your passwords by hand inside Sanctuary.</string>
+    <string name="p_copyPaste">Block copy-paste to the personal side</string>
+    <string name="p_copyPaste_d">Text copied inside Sanctuary cannot be pasted in your personal apps, and the other way round.</string>
+    <string name="p_copyPaste_c">Copying a code or address between the two spaces no longer works.</string>
+    <string name="p_shareInto">Block sharing into Sanctuary</string>
+    <string name="p_shareInto_d">Personal apps can no longer \"Share\" a photo, link or file into a Sanctuary app.</string>
+    <string name="p_callerId">Hide Sanctuary contacts from calls</string>
+    <string name="p_callerId_d">When someone calls, your personal phone app will not show a name taken from Sanctuary\'s contacts.</string>
+    <string name="p_contactsSearch">Hide Sanctuary contacts from search</string>
+    <string name="p_contactsSearch_d">Your personal apps cannot find Sanctuary\'s contacts when you search.</string>
+    <string name="p_bluetoothContacts">Do not share contacts with Bluetooth devices</string>
+    <string name="p_bluetoothContacts_d">Your car or headset will not receive Sanctuary\'s contacts.</string>
+    <string name="p_bluetoothSharing">Block sending files over Bluetooth</string>
+    <string name="p_bluetoothSharing_d">Sanctuary apps cannot send files to another device over Bluetooth.</string>
+    <string name="p_printing">Block printing</string>
+    <string name="p_printing_d">Documents from Sanctuary apps cannot be printed.</string>
+    <string name="p_lockNotifications">Hide notification content on the lock screen</string>
+    <string name="p_lockNotifications_d">While the phone is locked, Sanctuary notifications only show that something arrived, never the text.</string>
+    <string name="p_noFingerprint">Code only: no fingerprint</string>
+    <string name="p_noFingerprint_d">Sanctuary can only be opened with its code, not with a fingerprint.</string>
+    <string name="p_noFingerprint_c">Useful if someone could force your finger or face; less convenient every day.</string>
+    <string name="p_noFaceIris">Code only: no face or iris</string>
+    <string name="p_noFaceIris_d">Sanctuary can only be opened with its code, not with face or iris unlock.</string>
+    <string name="p_installApps">Block installing apps</string>
+    <string name="p_installApps_d">No new app can be installed inside Sanctuary, even from the Play Store.</string>
+    <string name="p_installApps_c">Turn it off again before adding an app.</string>
+    <string name="p_unknownSources">Block apps from unknown sources</string>
+    <string name="p_unknownSources_d">Only the Play Store can install apps inside Sanctuary: no downloaded APK files.</string>
+    <string name="p_uninstallApps">Block uninstalling apps</string>
+    <string name="p_uninstallApps_d">Apps inside Sanctuary cannot be removed by mistake.</string>
+    <string name="p_modifyAccounts">Lock the accounts</string>
+    <string name="p_modifyAccounts_d">No account can be added to or removed from Sanctuary.</string>
+    <string name="p_modifyAccounts_c">Add your Google account first, or the Play Store inside Sanctuary will not work.</string>
+    <string name="p_debugging">Block developer access</string>
+    <string name="p_debugging_d">USB debugging tools (ADB) cannot read Sanctuary apps and data.</string>
+    <string name="p_credentials">Lock security certificates</string>
+    <string name="p_credentials_d">Nobody can add a certificate that could let someone read Sanctuary\'s encrypted traffic.</string>
+    <string name="apps_intro">Apps in Sanctuary live apart from your personal apps, with their own accounts and data.</string>
+    <string name="apps_play">Install from the Play Store</string>
+    <string name="apps_play_missing">The Play Store is not available inside Sanctuary. Enable it below in \"System apps\" if it is listed.</string>
+    <string name="apps_in_vault">In your Sanctuary (%1$d)</string>
+    <string name="apps_in_vault_d">Switch an app off to hide it permanently, even while Sanctuary is open.</string>
+    <string name="apps_none">No app yet. Install one from the Play Store or copy one below.</string>
+    <string name="apps_visible">Visible when Sanctuary is open</string>
+    <string name="apps_hidden_always">Always hidden</string>
+    <string name="apps_copy_title">Copy an app from your personal space</string>
+    <string name="apps_copy_d">Apps already on your phone can be added to Sanctuary without downloading them again. The copy starts empty: you sign in again inside Sanctuary.</string>
+    <string name="apps_copy_none">No other app found on the personal side.</string>
+    <string name="apps_copy_action">Copy</string>
+    <string name="apps_copy_confirm_t">Copy %1$s into Sanctuary?</string>
+    <string name="apps_copy_confirm_d">A second, independent copy of this app will appear inside Sanctuary. Your personal copy and its data are not touched.</string>
+    <string name="apps_copy_ok">%1$s is now inside Sanctuary.</string>
+    <string name="apps_copy_fail">Android refused to copy %1$s.</string>
+    <string name="apps_system_title">System apps</string>
+    <string name="apps_system_d">Apps built into your phone that Android left out of Sanctuary when it was created.</string>
+    <string name="apps_system_none">Nothing to add.</string>
+    <string name="apps_system_action">Enable</string>
+    <string name="apps_system_confirm_t">Enable %1$s in Sanctuary?</string>
+    <string name="apps_system_confirm_d">This built-in app will appear inside Sanctuary with its own settings. Android does not allow removing a system app from Sanctuary afterwards, but you can still hide it.</string>
+    <string name="apps_help_title">Why is the same app here twice?</string>
+    <string name="apps_help_body">One copy is personal, the other (with the briefcase) lives in Sanctuary. They do not share accounts, data or notifications. It is the easiest way to have two accounts of the same app.</string>
+    <string name="set_lock">Locking</string>
+    <string name="set_lock_mode">When Sanctuary locks, its apps are…</string>
+    <string name="set_lock_mode_locked">Open Sanctuary first to change this.</string>
+    <string name="mode_hide">Hidden</string>
+    <string name="mode_suspend">Paused</string>
+    <string name="mode_hide_d">They disappear completely from your screens and stop running in the background. The most discreet option.</string>
+    <string name="mode_suspend_d">They stay on your screens, greyed out; they cannot open nor send notifications. Faster to come back, your layout is kept.</string>
+    <string name="set_autorelock">Lock again automatically</string>
+    <string name="set_autorelock_d">Sanctuary locks itself this long after you open it.</string>
+    <string name="set_confirm_lock">Ask before locking</string>
+    <string name="set_confirm_lock_d">Show an explanation before each lock.</string>
+    <string name="set_notification">Quick-lock notification</string>
+    <string name="set_notification_d">A discreet permanent notification: one tap locks Sanctuary.</string>
+    <string name="set_password">Sanctuary code</string>
+    <string name="set_password_d">Asked by Android to open Sanctuary and its apps. It can be different from your phone\'s code.</string>
+    <string name="set_password_change">Set or change the code</string>
+    <string name="set_password_remove">Remove the code</string>
+    <string name="set_password_remove_d">Sanctuary will open without any code. This only works while you can still open Sanctuary: if you forget the code, there is no way back in and the space must be deleted with everything inside. Choose a code you will remember.</string>
+    <string name="set_timeout">Lock the code after inactivity</string>
+    <string name="set_timeout_d">After this long without use, Android asks for the Sanctuary code again. Without a code of its own, Android applies it to the whole phone\'s screen lock instead.</string>
+    <string name="set_wipe_attempts">Erase after wrong codes</string>
+    <string name="set_wipe_attempts_d">After this many wrong codes in a row, Sanctuary and everything inside are erased. Your personal space is not touched.</string>
+    <string name="set_wipe_attempts_c">Irreversible: a child playing with your phone could trigger it.</string>
+    <string name="set_vpn">Always-on VPN</string>
+    <string name="set_vpn_d">Force all Sanctuary traffic through a VPN app installed inside Sanctuary. Without the VPN connected, Sanctuary apps have no Internet.</string>
+    <string name="set_vpn_none">No VPN app inside Sanctuary yet: install one from the Play Store first.</string>
+    <string name="set_vpn_c">If the VPN stops working, Sanctuary apps lose Internet until you switch this off.</string>
+    <string name="set_name">Name of your space</string>
+    <string name="set_name_d">Shown by Android in the work tab and system screens.</string>
+    <string name="set_danger">Danger zone</string>
+    <string name="set_wipe">Delete Sanctuary</string>
+    <string name="set_wipe_d">Erases the private space with all its apps, accounts and data. Your personal space stays as it is.</string>
+    <string name="set_wipe_confirm">Everything inside Sanctuary will be deleted for good: apps, accounts, photos, files. This cannot be undone.\n\nDelete Sanctuary now?</string>
+    <string name="help_faq">Frequent questions</string>
+    <string name="help_about">About</string>
+    <string name="faq_profile_q">What is a work profile?</string>
+    <string name="faq_profile_a">An Android feature, first made for companies, that gives a phone a second, sealed space. Sanctuary uses it for you, personally: no company is involved.</string>
+    <string name="faq_see_q">Can Sanctuary see my personal data?</string>
+    <string name="faq_see_a">No. Android only gives Sanctuary control over its own space. It cannot read your personal apps, messages or photos, and it has no Internet permission to send anything anywhere.</string>
+    <string name="faq_lock_q">How do I unlock Sanctuary?</string>
+    <string name="faq_lock_a">Open the Sanctuary app (icon with a briefcase). Android asks for the Sanctuary code if you set one, then all your apps come back.</string>
+    <string name="faq_modes_q">Hidden or paused: which one should I choose?</string>
+    <string name="faq_modes_a">Hidden is more discreet: the apps vanish. Paused keeps your home-screen layout and is faster to resume, but people can see the greyed icons.</string>
+    <string name="faq_add_q">How do I add apps?</string>
+    <string name="faq_add_a">Use the Play Store with the briefcase, or copy an app you already have from the Apps tab (Android 9 and later).</string>
+    <string name="faq_twice_q">Can I use two accounts of the same app?</string>
+    <string name="faq_twice_a">Yes: keep your usual account on the personal side and sign in with the other one in the Sanctuary copy.</string>
+    <string name="faq_pause_q">Can I switch the whole space off?</string>
+    <string name="faq_pause_a">Yes, with Android\'s own switch: \"Work apps\" in the quick settings or the \"Work\" tab of the app drawer. Everything stops until you switch it back on.</string>
+    <string name="faq_grey_q">Why are some options greyed out?</string>
+    <string name="faq_grey_a">They need a newer Android version than the one on this phone. The badge on each option says which one.</string>
+    <string name="faq_forgot_q">I forgot the Sanctuary code</string>
+    <string name="faq_forgot_a">On Android 8 and later, Sanctuary keeps a reset key: from Settings, \"Remove the code\" works as long as you can still open Sanctuary. If you cannot open it at all, the only way out is to delete the work profile from Android settings (Accounts &gt; Work profile), which erases its content.</string>
+    <string name="faq_remove_q">How do I remove Sanctuary completely?</string>
+    <string name="faq_remove_a">Settings &gt; Delete Sanctuary. Or from Android: Settings &gt; Accounts &gt; Work profile &gt; Remove. Then uninstall the copy left in your personal space.</string>
+    <string name="about_version_line">Sanctuary %1$s (%2$d)</string>
+    <string name="about_body">Made by Takohi (Jonathan Odul). No ads, no tracking, no Internet permission.\nSource code: github.com/KonsomeJona/Sanctuary\nOriginal icon by Freepik (Flaticon, CC 3.0 BY).</string>
+    <string name="about_privacy">Privacy policy</string>
+    <string name="p_keyboards">Built-in keyboard only</string>
+    <string name="p_keyboards_d">Inside Sanctuary, only the keyboards that came with the phone can be used: a downloaded keyboard cannot see what you type there.</string>
+    <string name="p_keyboards_c">Your favourite third-party keyboard will not appear in Sanctuary apps.</string>
+    <string name="p_accessibility">Block accessibility services</string>
+    <string name="p_accessibility_d">Third-party accessibility services (which can read everything on screen) cannot work inside Sanctuary. Built-in ones stay available.</string>
+    <string name="p_accessibility_c">If you rely on a third-party accessibility app, keep this off.</string>
+    <string name="p_trustAgents">No Smart Lock</string>
+    <string name="p_trustAgents_d">Sanctuary does not stay unlocked because you are at home or near your watch: the code is always asked.</string>
+    <string name="p_trustAgents_c">On some phones this also applies to the phone\'s own lock screen.</string>
+    <string name="chk_tile_refused">Android did not add the tile. Pull down the quick settings, tap the pencil and look for \"Lock Sanctuary\"; on some phones tiles from the private space are not offered.</string>
+    <string name="set_notification_denied">Notifications are refused for Sanctuary: allow them in the phone settings to see the quick-lock notification.</string>
+    <string name="set_wipe_attempts_confirm">After %1$d wrong codes in a row, Sanctuary and everything inside will be erased for good. Turn this on?</string>
 </resources>

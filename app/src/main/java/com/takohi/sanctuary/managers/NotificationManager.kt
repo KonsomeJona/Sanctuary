@@ -28,8 +28,8 @@ class NotificationManager(val context: Context) {
 
             val builder = NotificationCompat.Builder(context, CHANNEL_ID)
                     .setSmallIcon(R.drawable.baseline_lock_24)
-                    .setContentTitle(context.getString(R.string.notification_lock_title))
-                    .setContentText(context.getString(R.string.notification_lock_text))
+                    .setContentTitle(context.getString(R.string.notif_lock_title))
+                    .setContentText(context.getString(R.string.notif_lock_text))
                     .setPriority(NotificationCompat.PRIORITY_LOW)
                     .setContentIntent(pendingIntent)
                     .setOngoing(true)
@@ -55,7 +55,7 @@ class NotificationManager(val context: Context) {
         // Create the NotificationChannel, but only on API 26+ because
         // the NotificationChannel class is new and not in the support library
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val name = context.getString(R.string.notification_channel_name)
+            val name = context.getString(R.string.notif_channel)
             val importance = android.app.NotificationManager.IMPORTANCE_DEFAULT
             val channel = NotificationChannel(CHANNEL_ID, name, importance)
             with(channel) {

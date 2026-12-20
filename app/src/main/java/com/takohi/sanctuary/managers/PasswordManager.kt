@@ -9,7 +9,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import com.takohi.sanctuary.SanctuaryDeviceAdminReceiver
-import com.takohi.sanctuary.utils.VersionUtil
 import kotlin.random.Random
 
 class PasswordManager(val context: Context) {
@@ -30,14 +29,16 @@ class PasswordManager(val context: Context) {
             putBoolean("password_set", true)
         }
 
-        val action = if(VersionUtil.versionCompare(Build.VERSION.RELEASE, "7.1.0") < 0
-                || VersionUtil.versionCompare(Build.VERSION.RELEASE, "7.1.1") > 0)
-            DevicePolicyManager.ACTION_SET_NEW_PASSWORD else android.provider.Settings.ACTION_SECURITY_SETTINGS
-        ContextCompat.startActivity(context, Intent(action), null)
+        // Android 7.1.0/7.1.1 ouvrent mal ACTION_SET_NEW_PASSWORD dans un profil : passer par les réglages de sécurité.
+        val action = if (Build.VERSION.SDK_INT == Build.VERSION_CODES.N_MR1)
+            android.provider.Settings.ACTION_SECURITY_SETTINGS else DevicePolicyManager.ACTION_SET_NEW_PASSWORD
+        ContextCompat.startActivity(context, Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), null)
     }
 
     fun resetPassword(): Boolean {
         devicePolicyManager.setPasswordQuality(adminComponentName, DevicePolicyManager.PASSWORD_QUALITY_UNSPECIFIED)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+            devicePolicyManager.requiredPasswordComplexity = DevicePolicyManager.PASSWORD_COMPLEXITY_NONE
 
         val r: Boolean = if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             if(devicePolicyManager.isResetPasswordTokenActive(adminComponentName))
@@ -50,7 +51,10 @@ class PasswordManager(val context: Context) {
         } else
             false // Cannot for Android 7 or less
 
-        devicePolicyManager.setPasswordQuality(adminComponentName, DevicePolicyManager.PASSWORD_QUALITY_SOMETHING)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+            devicePolicyManager.requiredPasswordComplexity = DevicePolicyManager.PASSWORD_COMPLEXITY_LOW
+        else
+            devicePolicyManager.setPasswordQuality(adminComponentName, DevicePolicyManager.PASSWORD_QUALITY_SOMETHING)
 
         if(r) {
             preferences.edit {

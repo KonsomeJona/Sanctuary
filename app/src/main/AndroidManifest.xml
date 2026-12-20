@@ -5,17 +5,16 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <uses-feature
-        android:name="android.software.device_admin"
-        android:required="true" />
-    <uses-feature
-        android:name="android.software.managed_users"
-        android:required="true" />
+    <uses-feature android:name="android.software.device_admin" android:required="true" />
+    <uses-feature android:name="android.software.managed_users" android:required="true" />
 
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.net.VpnService" />
         </intent>
     </queries>
 
@@ -26,34 +25,23 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
-        android:allowBackup="true"
-        android:fullBackupContent="@xml/backup_descriptor">
-
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3198708696190183~1009932440" />
+        android:allowBackup="false">
 
         <activity
-            android:name=".ui.intro.IntroActivity"
+            android:name=".ui.welcome.WelcomeActivity"
             android:exported="true"
-            android:noHistory="true"
-            android:theme="@style/AppTheme.Launcher">
+            android:theme="@style/AppTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Ouvert par Android à la fin de la création du profil (Android 8+), puis depuis l'icône du coffre. -->
         <activity
             android:name=".ui.MainActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.provisioning.ProvisioningActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.setup.SetupActivity"
             android:exported="true"
-            android:noHistory="true">
+            android:theme="@style/AppTheme">
             <intent-filter>
                 <action android:name="android.app.action.PROVISIONING_SUCCESSFUL" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -69,16 +57,26 @@
             <meta-data
                 android:name="android.app.device_admin"
                 android:resource="@xml/device_admin_receiver" />
-
             <intent-filter>
                 <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
-                <action android:name="android.app.action.ACTION_PROFILE_PROVISIONING_COMPLETE" />
+                <action android:name="android.app.action.PROFILE_PROVISIONING_COMPLETE" />
                 <action android:name="android.app.action.MANAGED_PROFILE_PROVISIONED" />
                 <action android:name="android.intent.action.MANAGED_PROFILE_ADDED" />
             </intent-filter>
         </receiver>
 
-        <receiver android:name=".receivers.LockVaultReceiver" />
+        <receiver android:name=".receivers.LockVaultReceiver" android:exported="false" />
+
+        <service
+            android:name=".receivers.LockTileService"
+            android:exported="true"
+            android:icon="@drawable/baseline_lock_24"
+            android:label="@string/tile_lock"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
     </application>
 
 </manifest>
