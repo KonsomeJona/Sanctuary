@@ -30,6 +30,8 @@ class LockTileService : TileService() {
         tile.updateTile()
     }
 
+    // L'appel par Intent n'est utilisé qu'avant Android 14, où il reste la seule voie.
+    @android.annotation.SuppressLint("StartActivityAndCollapseDeprecated")
     override fun onClick() {
         super.onClick()
         if (Vault(this).isProfileOwner) { VaultManager(this).lock(); onStartListening(); return }
