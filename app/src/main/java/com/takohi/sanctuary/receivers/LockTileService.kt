@@ -9,8 +9,12 @@ import com.takohi.sanctuary.managers.VaultManager
 class LockTileService : TileService() {
     override fun onStartListening() {
         super.onStartListening()
+        val tile = qsTile ?: return
+        if (!com.takohi.sanctuary.core.Vault(this).isProfileOwner) {
+            tile.state = Tile.STATE_UNAVAILABLE; tile.updateTile(); return
+        }
         val locked = VaultManager(this).isLocked
-        qsTile?.apply {
+        tile.apply {
             state = if (locked) Tile.STATE_INACTIVE else Tile.STATE_ACTIVE
             label = getString(if (locked) R.string.tile_locked else R.string.tile_lock)
             updateTile()

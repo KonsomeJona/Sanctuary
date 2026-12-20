@@ -1,0 +1,25 @@
+Sanctuary creates a separate, private space on your phone using Android's own work profile. Apps you put inside have their own accounts, their own data and their own settings. They cannot see your personal apps, photos or files, and your personal apps cannot see them.
+
+<b>Why a work profile?</b>
+A classic "vault" app hides files inside itself. With Sanctuary, Android itself keeps the two spaces apart:
+• Real separation enforced by Android, not by an app.
+• Your apps stay real apps: notifications and Play Store updates keep working.
+• Two accounts for the same app: one personal, one in Sanctuary.
+• Sanctuary's own code. Once locked, the encryption key leaves memory (Android 9 and later).
+• No root needed, and everything can be removed in one step.
+
+<b>Lock in one tap</b>
+Hide or pause every app in Sanctuary and lock the space: from the quick settings tile, a long press on the icon, a discreet notification, or automatically after a few minutes.
+
+<b>Protections, explained</b>
+More than twenty protections, each with a plain-language explanation of what it does and what it costs you: camera, location, screenshots, copy and paste between the two spaces, keyboards, accessibility services, smart suggestions, autofill and more. Apply the recommended set in one tap.
+
+<b>Guided from start to finish</b>
+An animated walkthrough explains how a work profile works before anything is created. If Android refuses (another work profile already exists, not enough storage, restricted device), Sanctuary tells you why and what to do.
+
+<b>Private by design</b>
+Sanctuary does not even have the Internet permission: nothing leaves your phone. No ads, no analytics, no account.
+
+Note: Android allows only one work profile per phone. If your employer already manages one, Sanctuary cannot create its own.
+
+Sanctuary uses the Device Administrator permission only to manage the work profile it creates (lock, hide apps, apply the protections you choose). It has no control over your personal space.

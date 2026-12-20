@@ -202,9 +202,6 @@ class WelcomeActivity : ComponentActivity() {
             .putExtra(DevicePolicyManager.EXTRA_PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME,
                 SanctuaryDeviceAdminReceiver.componentName(this))
             .putExtra(DevicePolicyManager.EXTRA_PROVISIONING_LEAVE_ALL_SYSTEM_APPS_ENABLED, true)
-            .putExtra(DevicePolicyManager.EXTRA_PROVISIONING_SKIP_ENCRYPTION, true)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-            i.putExtra(DevicePolicyManager.EXTRA_PROVISIONING_SKIP_USER_CONSENT, true)
         // Android 13+ veut d'abord mettre à jour son module de gestion (« role holder ») ; si la mise à jour échoue
         // (hors ligne, pas de Play), la création s'arrête avec « Can't set up device » sauf si on autorise le hors ligne.
         // Mesuré le 2026-12-20 sur émulateur Android 14 : « allow offline provisioning is false » -> échec.

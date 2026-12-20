@@ -1,0 +1,49 @@
+# Chaque push sur main et chaque pull request : tests, lint, APK de test téléchargeable.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Version de cette build
+        id: v
+        run: |
+          echo "name=2.0.0-build.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "code=$((20000 + ${{ github.run_number }}))" >> "$GITHUB_OUTPUT"
+
+      - name: Tests, lint et APK de test
+        run: >
+          ./gradlew testDebugUnitTest lintDebug assembleDebug
+          -PversionName=${{ steps.v.outputs.name }} -PversionCode=${{ steps.v.outputs.code }}
+
+      - name: Rapports en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports
+          path: |
+            app/build/reports/
+            app/build/test-results/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sanctuary-${{ steps.v.outputs.name }}-debug
+          path: app/build/outputs/apk/debug/app-debug.apk

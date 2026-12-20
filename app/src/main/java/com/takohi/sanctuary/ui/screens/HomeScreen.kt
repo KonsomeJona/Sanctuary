@@ -64,7 +64,7 @@ fun HomeScreen(vault: Vault, modifier: Modifier, goTo: (Tab) -> Unit, openHelp: 
     val mode = remember(tick) { VaultManager(ctx).lockMode }
     val passwordSet = remember(tick) { PasswordManager(ctx).isPasswordSet }
     val rec = remember(tick) { Policies.all.filter { it.recommended && it.available() } }
-    val recOn = remember(tick) { rec.count { it.read(vault) } }
+    val recOn = remember(tick) { rec.count { it.readSafe(vault) } }
     var confirmLock by remember { mutableStateOf(false) }
     val notifPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { tick++ }
     val notifOk = remember(tick) {

@@ -9,7 +9,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import com.takohi.sanctuary.SanctuaryDeviceAdminReceiver
-import kotlin.random.Random
+import java.security.SecureRandom
 
 class PasswordManager(val context: Context) {
     private val preferences = PreferenceManager.getDefaultSharedPreferences(context)
@@ -20,8 +20,10 @@ class PasswordManager(val context: Context) {
 
     fun setResetPasswordToken() {
         // On Android 8+, set reset password token if not active
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !devicePolicyManager.isResetPasswordTokenActive(adminComponentName))
-            devicePolicyManager.setResetPasswordToken(adminComponentName, getResetToken())
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) runCatching {
+            if (!devicePolicyManager.isResetPasswordTokenActive(adminComponentName))
+                devicePolicyManager.setResetPasswordToken(adminComponentName, getResetToken())
+        }
     }
 
     fun changePassword() {
@@ -35,10 +37,13 @@ class PasswordManager(val context: Context) {
         ContextCompat.startActivity(context, Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), null)
     }
 
-    fun resetPassword(): Boolean {
-        devicePolicyManager.setPasswordQuality(adminComponentName, DevicePolicyManager.PASSWORD_QUALITY_UNSPECIFIED)
+    fun resetPassword(): Boolean = runCatching { resetPasswordUnsafe() }.getOrDefault(false)
+
+    private fun resetPasswordUnsafe(): Boolean {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
             devicePolicyManager.requiredPasswordComplexity = DevicePolicyManager.PASSWORD_COMPLEXITY_NONE
+        else
+            devicePolicyManager.setPasswordQuality(adminComponentName, DevicePolicyManager.PASSWORD_QUALITY_UNSPECIFIED)
 
         val r: Boolean = if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             if(devicePolicyManager.isResetPasswordTokenActive(adminComponentName))
@@ -78,5 +83,5 @@ class PasswordManager(val context: Context) {
         }
     }
 
-    private fun generateResetPasswordToken() = Random.nextBytes(32)
+    private fun generateResetPasswordToken() = ByteArray(32).also { SecureRandom().nextBytes(it) }
 }

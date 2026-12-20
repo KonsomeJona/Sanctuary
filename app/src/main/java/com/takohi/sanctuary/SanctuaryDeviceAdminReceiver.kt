@@ -38,7 +38,6 @@ class SanctuaryDeviceAdminReceiver : DeviceAdminReceiver() {
         val devicePolicyManager = devicePolicyManager(context)
 
         devicePolicyManager.setProfileName(componentName, context.getString(R.string.app_name))
-        devicePolicyManager.setProfileEnabled(componentName)
         devicePolicyManager.setOrganizationName(componentName, context.getString(R.string.app_name))
         // Message montré par Android quand l'utilisateur touche un réglage bloqué par Sanctuary
         devicePolicyManager.setShortSupportMessage(componentName, context.getString(R.string.support_short))
@@ -73,6 +72,9 @@ class SanctuaryDeviceAdminReceiver : DeviceAdminReceiver() {
             } catch (e: IllegalArgumentException) {
             }
         }
+
+        // Activé en dernier : le coffre n'apparaît qu'avec ses protections en place.
+        devicePolicyManager.setProfileEnabled(componentName)
 
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {

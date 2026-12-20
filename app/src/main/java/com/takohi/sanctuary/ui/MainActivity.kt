@@ -113,8 +113,8 @@ private fun App(vault: Vault, requested: Tab?, consumed: () -> Unit) {
         return
     }
     var tab by rememberSaveable { mutableStateOf(requested ?: Tab.HOME) }
-    LaunchedEffect(requested) { if (requested != null) { tab = requested; consumed() } }
     var help by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(requested) { if (requested != null) { tab = requested; help = false; consumed() } }
     if (help) { HelpScreen(onBack = { help = false }); return }
     Scaffold(
         topBar = {

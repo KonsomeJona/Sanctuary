@@ -52,7 +52,7 @@ class VaultManager(context: Context) {
     /** Verrouille. `done` est appelé une fois les apps masquées (sert au récepteur pour finir son goAsync). */
     fun lock(done: () -> Unit = {}) {
         // Ne pas re-verrouiller : la liste des apps visibles serait perdue.
-        if (isLocked) { done(); return }
+        if (isLocked || !vault.isProfileOwner) { done(); return }
         LocalBroadcastManager.getInstance(ctx).sendBroadcast(Intent(ACTION_EXIT))
         val mode = lockMode
         vault.prefs.edit().putBoolean(Prefs.IS_LOCKED, true).putString(KEY_LOCKED_WITH, mode.key).apply()
@@ -89,6 +89,7 @@ class VaultManager(context: Context) {
     }
 
     fun unlock() {
+        if (!vault.isProfileOwner) return
         if (!isLocked) { scheduleAutoRelock(); return }
         val mode = LockMode.from(vault.prefs.getString(KEY_LOCKED_WITH, null))
         CoroutineScope(Dispatchers.IO).launch { vaultMutex.withLock {

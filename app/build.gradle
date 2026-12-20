@@ -3,6 +3,10 @@ apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
 apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 
+// Version : -PversionName=2.1.0 -PversionCode=20100 (la CI les déduit du tag vX.Y.Z), sinon valeurs ci-dessous.
+def appVersionName = project.findProperty('versionName') ?: '2.0.0'
+def appVersionCode = (project.findProperty('versionCode') ?: '20000') as Integer
+
 android {
     namespace 'com.takohi.sanctuary'
     compileSdk 36
@@ -11,12 +15,27 @@ android {
         applicationId "me.takohi.sanctuary"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 4
-        versionName "2.0.0"
+        versionCode appVersionCode
+        versionName appVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+    // Signature de publication : uniquement par variables d'environnement (secrets de la CI ou machine locale).
+    // Aucune clé dans le dépôt. Sans ces variables, la version release sort non signée.
+    signingConfigs {
+        release {
+            def ks = System.getenv('SANCTUARY_KEYSTORE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('SANCTUARY_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('SANCTUARY_KEY_ALIAS') ?: 'upload'
+                keyPassword System.getenv('SANCTUARY_KEY_PASSWORD') ?: System.getenv('SANCTUARY_KEYSTORE_PASSWORD')
+            }
+        }
     }
     buildTypes {
         release {
+            if (System.getenv('SANCTUARY_KEYSTORE')) signingConfig signingConfigs.release
+            // R8 désactivé tant que la version minifiée n'a pas été essayée sur un appareil.
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

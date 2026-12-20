@@ -11,3 +11,11 @@
 /build
 /captures
 .externalNativeBuild
+
+# Clés et secrets : jamais dans ce dépôt public
+*.jks
+*.p12
+*.pem
+signing.env
+keystore.properties
+google-play-key*.json

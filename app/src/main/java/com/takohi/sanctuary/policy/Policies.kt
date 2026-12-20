@@ -32,9 +32,17 @@ class Policy(
     val recommended: Boolean = false,
     val read: (Vault) -> Boolean,
     val write: (Vault, Boolean) -> Unit,
+    /** Dernière version où Android accepte encore la règle d'un profil personnel. */
+    val maxSdk: Int = Int.MAX_VALUE,
 ) {
-    fun available(sdk: Int = Vault.sdk) = sdk >= minSdk
+    fun available(sdk: Int = Vault.sdk) = sdk in minSdk..maxSdk
+
+    /** Lecture qui ne plante pas si une surcouche du fabricant refuse l'appel. */
+    fun readSafe(v: Vault) = runCatching { read(v) }.getOrDefault(false)
 }
+
+/** Android 11+ réserve certaines restrictions aux appareils d'entreprise : on les cache au-delà. */
+private fun Policy.withMaxSdk(max: Int) = Policy(id, category, title, explanation, caveat, minSdk, recommended, read, write, max)
 
 private fun restriction(
     id: String, cat: PolicyCategory, key: String, @StringRes t: Int, @StringRes e: Int,
@@ -53,7 +61,7 @@ object Policies {
         Policy("camera", PolicyCategory.PRIVACY, R.string.p_camera, R.string.p_camera_d, R.string.p_camera_c,
             read = { it.dpm.getCameraDisabled(it.admin) }, write = { v, on -> v.dpm.setCameraDisabled(v.admin, on) }),
         restriction("microphone", PolicyCategory.PRIVACY, UserManager.DISALLOW_UNMUTE_MICROPHONE,
-            R.string.p_microphone, R.string.p_microphone_d, R.string.p_microphone_c),
+            R.string.p_microphone, R.string.p_microphone_d, R.string.p_microphone_c).withMaxSdk(29),
         restriction("location", PolicyCategory.PRIVACY, UserManager.DISALLOW_SHARE_LOCATION,
             R.string.p_location, R.string.p_location_d, R.string.p_location_c),
         Policy("screenshots", PolicyCategory.PRIVACY, R.string.p_screenshots, R.string.p_screenshots_d,

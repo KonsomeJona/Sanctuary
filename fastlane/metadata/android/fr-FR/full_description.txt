@@ -1,0 +1,25 @@
+Sanctuary crée un espace séparé et privé sur ton téléphone, grâce au « profil professionnel » d'Android. Les apps que tu y mets ont leurs propres comptes, leurs propres données et leurs propres réglages. Elles ne voient ni tes apps personnelles, ni tes photos, ni tes fichiers, et tes apps personnelles ne les voient pas non plus.
+
+<b>Pourquoi un profil professionnel ?</b>
+Une app « coffre-fort » classique cache des fichiers à l'intérieur d'elle-même. Ici, c'est Android lui-même qui sépare les deux espaces :
+• Une vraie séparation, faite par Android, pas par une app.
+• Tes apps restent de vraies apps : notifications et mises à jour Play fonctionnent.
+• Deux comptes pour la même app : un perso, un dans Sanctuary.
+• Un code à part ; une fois verrouillé, la clé de chiffrement quitte la mémoire (Android 9 et plus).
+• Pas besoin de root, et tout s'efface en un geste.
+
+<b>Verrouillé en un geste</b>
+Masque ou met en pause toutes les apps de Sanctuary et verrouille l'espace : depuis la tuile des réglages rapides, un appui long sur l'icône, une notification discrète, ou automatiquement après quelques minutes.
+
+<b>Des protections expliquées</b>
+Plus de vingt protections, chacune expliquée simplement, avec ce qu'elle fait et ce qu'elle te coûte : caméra, position, captures d'écran, copier-coller entre les deux espaces, claviers, services d'accessibilité, suggestions intelligentes, remplissage automatique… Les protections conseillées s'appliquent en un seul geste.
+
+<b>Guidé du début à la fin</b>
+Un assistant animé explique le fonctionnement d'un profil professionnel avant toute création. Si Android refuse (un autre profil professionnel existe déjà, stockage insuffisant, appareil restreint), Sanctuary t'explique pourquoi et quoi faire.
+
+<b>Privé par conception</b>
+Sanctuary n'a même pas la permission Internet : rien ne quitte ton téléphone. Pas de pub, pas de statistiques, pas de compte.
+
+À savoir : Android n'autorise qu'un seul profil professionnel par téléphone. Si ton employeur en gère déjà un, Sanctuary ne peut pas créer le sien.
+
+Sanctuary utilise la permission d'administration de l'appareil uniquement pour gérer le profil professionnel qu'il crée (verrouiller, masquer des apps, appliquer les protections que tu choisis). Il n'a aucun pouvoir sur ton espace personnel.

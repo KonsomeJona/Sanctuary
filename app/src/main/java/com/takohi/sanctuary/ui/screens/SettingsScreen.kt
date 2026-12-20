@@ -58,7 +58,10 @@ fun SettingsScreen(vault: Vault, modifier: Modifier) {
     val notifPerm = androidx.activity.compose.rememberLauncherForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) NotificationManager(ctx).showLockNotification(true)
-        else Toast.makeText(ctx, R.string.set_notification_denied, Toast.LENGTH_LONG).show()
+        else {
+            p.edit().putBoolean(Prefs.LOCK_NOTIFICATION, false).apply(); tick++
+            Toast.makeText(ctx, R.string.set_notification_denied, Toast.LENGTH_LONG).show()
+        }
     }
 
     Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
