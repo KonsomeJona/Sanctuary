@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Raccourcis de l'icône (appui long). targetPackage = applicationId (me.takohi.sanctuary). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="lock" android:enabled="true" android:icon="@drawable/ic_sc_lock"
+        android:shortcutShortLabel="@string/sc_lock" android:shortcutLongLabel="@string/sc_lock_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="me.takohi.sanctuary"
+            android:targetClass="com.takohi.sanctuary.ui.ShortcutActivity">
+            <extra android:name="go" android:value="lock" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="apps" android:enabled="true" android:icon="@drawable/ic_sc_apps"
+        android:shortcutShortLabel="@string/sc_apps" android:shortcutLongLabel="@string/sc_apps_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="me.takohi.sanctuary"
+            android:targetClass="com.takohi.sanctuary.ui.ShortcutActivity">
+            <extra android:name="go" android:value="APPS" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="protections" android:enabled="true" android:icon="@drawable/ic_sc_shield"
+        android:shortcutShortLabel="@string/sc_protections" android:shortcutLongLabel="@string/sc_protections_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="me.takohi.sanctuary"
+            android:targetClass="com.takohi.sanctuary.ui.ShortcutActivity">
+            <extra android:name="go" android:value="PROTECTIONS" />
+        </intent>
+    </shortcut>
+</shortcuts>

@@ -31,6 +31,9 @@ import com.takohi.sanctuary.ui.components.SectionTitle
 /** Questions fréquentes, puis « À propos ». */
 private val faq = listOf(
     R.string.faq_profile_q to R.string.faq_profile_a,
+    R.string.faq_why_q to R.string.faq_why_a,
+    R.string.faq_shortcuts_q to R.string.faq_shortcuts_a,
+    R.string.faq_errors_q to R.string.faq_errors_a,
     R.string.faq_see_q to R.string.faq_see_a,
     R.string.faq_lock_q to R.string.faq_lock_a,
     R.string.faq_modes_q to R.string.faq_modes_a,

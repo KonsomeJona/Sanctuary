@@ -24,6 +24,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -65,9 +66,22 @@ class MainActivity : ComponentActivity() {
             finish(); return
         }
         vault.prefs.edit().putBoolean(Prefs.IS_PROVISIONED, true).apply()
+        requestedTab = tabFrom(intent)
         enableEdgeToEdge()
-        setContent { SanctuaryTheme { App(vault) } }
+        setContent { SanctuaryTheme { App(vault, requestedTab) { requestedTab = null } } }
     }
+
+    /** Onglet demandé par un raccourci de l'icône, consommé une fois affiché. */
+    private var requestedTab by mutableStateOf<Tab?>(null)
+
+    private fun tabFrom(i: Intent?) = i?.getStringExtra(EXTRA_TAB)?.let { n -> Tab.entries.firstOrNull { it.name == n } }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        tabFrom(intent)?.let { requestedTab = it }
+    }
+
+    companion object { const val EXTRA_TAB = "tab" }
 
     override fun onResume() {
         super.onResume()
@@ -89,7 +103,7 @@ class MainActivity : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun App(vault: Vault) {
+private fun App(vault: Vault, requested: Tab?, consumed: () -> Unit) {
     var onboarded by rememberSaveable { mutableStateOf(vault.prefs.getBoolean(Prefs.ONBOARDED, false)) }
     if (!onboarded) {
         OnboardingScreen(vault) {
@@ -98,7 +112,8 @@ private fun App(vault: Vault) {
         }
         return
     }
-    var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
+    var tab by rememberSaveable { mutableStateOf(requested ?: Tab.HOME) }
+    LaunchedEffect(requested) { if (requested != null) { tab = requested; consumed() } }
     var help by rememberSaveable { mutableStateOf(false) }
     if (help) { HelpScreen(onBack = { help = false }); return }
     Scaffold(

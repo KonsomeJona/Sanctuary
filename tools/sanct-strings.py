@@ -48,43 +48,21 @@ s("w_p1_body", "Sanctuary creates a separate, private space on this phone, built
 s("w_p2_title", "Hide and lock in one tap", "Masquer et verrouiller en un geste")
 s("w_p2_body", "• Give Sanctuary its own code, different from your phone's.\n• One tap hides (or pauses) every app inside, and locks the space.\n• Open Sanctuary again to bring them back.\n• Quick button in the notification shade and an automatic re-lock timer.",
   "• Donne à Sanctuary son propre code, différent de celui du téléphone.\n• Un seul geste masque (ou met en pause) toutes les apps du coffre et le verrouille.\n• Rouvre Sanctuary pour les faire revenir.\n• Bouton rapide dans le volet des notifications et re-verrouillage automatique.")
-s("w_p3_title", "26 protections, explained", "26 protections, expliquées")
-s("w_p3_body", "Block the camera, microphone or location for the apps inside, stop copy-paste between the two spaces, hide notification content on the lock screen, force a VPN, and more.\n\nEach option says in plain words what it does and what it may break.",
-  "Bloque la caméra, le micro ou la position pour les apps du coffre, empêche le copier-coller entre les deux espaces, cache le contenu des notifications sur l'écran verrouillé, impose un VPN, et plus encore.\n\nChaque option dit simplement ce qu'elle fait et ce qu'elle peut empêcher.")
-s("w_p4_title", "Your privacy", "Ta vie privée")
-s("w_p4_body", "Sanctuary does not even have the Internet permission: nothing leaves your phone.\n\nBy tapping \"Create my Sanctuary\", you let Android create the work profile and make Sanctuary its manager. Sanctuary only manages that profile: it has no access to your personal profile.\n\nYou can delete everything at any time from Settings.",
-  "Sanctuary n'a même pas la permission Internet : rien ne sort de ton téléphone.\n\nEn touchant « Créer mon Sanctuary », tu laisses Android créer le profil professionnel et en confier la gestion à Sanctuary. Sanctuary ne gère que ce profil : il n'a aucun accès à ton profil personnel.\n\nTu peux tout supprimer à tout moment depuis les Réglages.")
 s("w_step", "Step %1$d of %2$d", "Étape %1$d sur %2$d")
 s("w_back", "Back", "Retour")
 s("w_next", "Next", "Suivant")
 s("w_create", "Create my Sanctuary", "Créer mon Sanctuary")
-s("w_blocked_title", "Sanctuary cannot be created here", "Sanctuary ne peut pas être créé ici")
-s("w_blocked_existing", "This phone already has a work profile (for example the one from your company). Android allows only one, so Sanctuary cannot add a second one.\n\nNothing has been changed on your phone. To use Sanctuary, the existing work profile would first have to be removed, which you should only do if it is not needed by your employer.",
-  "Ce téléphone a déjà un profil professionnel (par exemple celui de ton entreprise). Android n'en autorise qu'un seul : Sanctuary ne peut donc pas en ajouter un deuxième.\n\nRien n'a été modifié sur ton téléphone. Pour utiliser Sanctuary, il faudrait d'abord supprimer le profil existant, ce qu'il ne faut faire que si ton employeur n'en a pas besoin.")
-s("w_blocked_device", "Android refuses to create a work profile on this device. Some manufacturers disable it, and it is unavailable on phones managed by an organisation.\n\nNothing has been changed on your phone.",
-  "Android refuse de créer un profil professionnel sur cet appareil. Certains fabricants le désactivent, et c'est impossible sur un téléphone géré par une organisation.\n\nRien n'a été modifié sur ton téléphone.")
 s("w_uninstall", "Uninstall this copy", "Désinstaller cette copie")
 s("w_already_title", "Sanctuary is ready", "Sanctuary est prêt")
-s("w_already_body", "Your Sanctuary already exists. Open it from the app icon marked with a small briefcase (in the \"Work\" tab of your app drawer on most phones).\n\nThis copy, in your personal space, was only needed to create it. You can uninstall it: the Sanctuary inside the private space stays.",
-  "Ton Sanctuary existe déjà. Ouvre-le depuis l'icône marquée d'une petite mallette (onglet « Travail » de la liste des apps sur la plupart des téléphones).\n\nCette copie, dans ton espace personnel, ne servait qu'à le créer. Tu peux la désinstaller : le Sanctuary de l'espace privé reste en place.")
 s("w_failed_title", "The creation did not finish", "La création n'a pas abouti")
-s("w_failed_body", "Android stopped before the end. Common reasons: the creation was cancelled, the phone has no Google Play services, or there is not enough storage.\n\nNothing has been changed. You can try again.",
-  "Android s'est arrêté avant la fin. Raisons fréquentes : la création a été annulée, le téléphone n'a pas les services Google Play, ou il manque de place.\n\nRien n'a été modifié. Tu peux réessayer.")
 s("w_try_again", "Try again", "Réessayer")
 s("w_started_title", "Almost done", "Presque fini")
-s("w_started_body", "Android is finishing the creation. Sanctuary will open by itself inside the private space in a few seconds.",
-  "Android termine la création. Sanctuary va s'ouvrir tout seul dans l'espace privé d'ici quelques secondes.")
 s("w_close", "Close", "Fermer")
 
 # --- Premier lancement dans le coffre
 s("ob_title", "Your Sanctuary is ready", "Ton Sanctuary est prêt")
 s("ob_body", "You are now inside your private space. Here is how to find your way around.", "Tu es maintenant dans ton espace privé. Voici comment t'y retrouver.")
 s("ob_badge_title", "The briefcase badge", "Le badge en forme de mallette")
-s("ob_badge_body", "Every app inside Sanctuary shows a small briefcase on its icon. On most phones they are grouped in a \"Work\" tab of the app drawer, with a switch to turn the whole space off.",
-  "Chaque app de Sanctuary porte une petite mallette sur son icône. Sur la plupart des téléphones, elles sont réunies dans un onglet « Travail » de la liste des apps, avec un interrupteur pour mettre tout l'espace en pause.")
-s("ob_apps_title", "Adding apps", "Ajouter des apps")
-s("ob_apps_body", "Open the Play Store marked with the briefcase and install apps as usual: they will only exist inside Sanctuary. From Android 9, you can also copy an app you already have, without downloading it again (Apps tab).",
-  "Ouvre le Play Store marqué de la mallette et installe tes apps comme d'habitude : elles n'existeront que dans Sanctuary. À partir d'Android 9, tu peux aussi copier une app que tu as déjà, sans la retélécharger (onglet Apps).")
 s("ob_next_title", "Three things to do now", "Trois choses à faire maintenant")
 s("ob_next_body", "1. Give Sanctuary its own code (Home > checklist).\n2. Apply the recommended protections in one tap.\n3. Choose how locking works: hide the apps or pause them (Settings).",
   "1. Donne à Sanctuary son propre code (Accueil > liste de contrôle).\n2. Applique les protections conseillées en un geste.\n3. Choisis comment le verrouillage fonctionne : masquer les apps ou les mettre en pause (Réglages).")
@@ -357,6 +335,110 @@ s("set_notification_denied", "Notifications are refused for Sanctuary: allow the
   "Les notifications sont refusées pour Sanctuary : autorise-les dans les paramètres du téléphone pour voir la notification de verrouillage rapide.")
 s("set_wipe_attempts_confirm", "After %1$d wrong codes in a row, Sanctuary and everything inside will be erased for good. Turn this on?",
   "Après %1$d codes faux d'affilée, Sanctuary et tout son contenu seront effacés définitivement. Activer ?")
+
+# --- Assistants (2026-12-20) : comment marche un profil pro, pourquoi, raccourcis, erreurs expliquées
+s("w_skip", "Skip", "Passer")
+s("w_art_personal", "You", "Toi")
+s("w_art_android", "Android keeps the two apart", "Android sépare les deux")
+s("w_work_tab", "Work", "Travail")
+s("w_how_title", "How does it work?", "Comment ça marche ?")
+s("w_how_body", "Android can run two \"profiles\" on the same phone: your personal one, and a work profile. Companies use it to keep work and private life apart; Sanctuary uses it for you.\n\n• Each profile has its own storage, encrypted with its own key.\n• Its own accounts (Google, WhatsApp…) and its own settings.\n• Its apps carry a small briefcase and sit in the \"Work\" tab of the app list.\n• Sanctuary is the manager of that profile: it locks it, hides its apps and applies its protections. It has no say over your personal side.",
+  "Android sait faire tourner deux « profils » sur un même téléphone : ton profil personnel, et un profil professionnel. Les entreprises s'en servent pour séparer le travail de la vie privée ; Sanctuary s'en sert pour toi.\n\n• Chaque profil a son propre stockage, chiffré avec sa propre clé.\n• Ses propres comptes (Google, WhatsApp…) et ses propres réglages.\n• Ses apps portent une petite mallette et sont rangées dans l'onglet « Travail » de la liste des apps.\n• Sanctuary est le gestionnaire de ce profil : il le verrouille, masque ses apps et applique ses protections. Il n'a aucun pouvoir sur ton côté personnel.")
+s("w_why_title", "Why a work profile?", "Pourquoi un profil professionnel ?")
+s("w_why_body", "A classic \"vault\" app hides files inside itself. Here, Android itself keeps the two spaces apart:",
+  "Une app « coffre-fort » classique cache des fichiers à l'intérieur d'elle-même. Ici, c'est Android lui-même qui sépare les deux espaces :")
+s("w_adv1", "Real separation, done by Android: an app on one side cannot see the other side.", "Une vraie séparation, faite par Android : une app d'un côté ne voit pas l'autre côté.")
+s("w_adv2", "Your apps stay real apps: notifications, Play updates, everything works.", "Tes apps restent de vraies apps : notifications, mises à jour Play, tout fonctionne.")
+s("w_adv3", "Two accounts of the same app: one personal, one in Sanctuary.", "Deux comptes pour la même app : un perso, un dans Sanctuary.")
+s("w_adv4", "A code of its own; when locked, the encryption key leaves memory (Android 9+).", "Un code à part ; une fois verrouillé, la clé de chiffrement quitte la mémoire (Android 9+).")
+s("w_adv5", "26 protections explained: camera, microphone, copy-paste between spaces…", "26 protections expliquées : caméra, micro, copier-coller entre les espaces…")
+s("w_adv6", "No root needed, and everything can be erased in one gesture.", "Pas besoin de root, et tout s'efface en un geste.")
+s("w_sc_title", "Your shortcuts", "Tes raccourcis")
+s("w_sc_body", "• Quick settings tile: pull down the shade and tap \"Lock Sanctuary\".\n• Long-press the Sanctuary icon: Lock, Apps, Protections.\n• Quick-lock notification (turn it on in Settings).\n• Automatic re-lock after a few minutes.",
+  "• Tuile des réglages rapides : descends le volet et touche « Verrouiller Sanctuary ».\n• Appui long sur l'icône Sanctuary : Verrouiller, Apps, Protections.\n• Notification de verrouillage rapide (à activer dans Réglages).\n• Re-verrouillage automatique après quelques minutes.")
+s("sc_art_tile", "Tile", "Tuile")
+s("sc_art_longpress", "Long press", "Appui long")
+s("sc_art_notif", "Notification", "Notification")
+s("sc_art_timer", "Timer", "Minuteur")
+s("w_before_title", "Before you start", "Avant de commencer")
+s("w_before_body", "Nothing changes in your personal space. Sanctuary does not even have the Internet permission: nothing leaves your phone. You can delete everything at any time from Settings.",
+  "Rien ne change dans ton espace personnel. Sanctuary n'a même pas la permission Internet : rien ne quitte ton téléphone. Tu peux tout supprimer à tout moment depuis les Réglages.")
+s("w_step1", "Android shows its own setup screens (about a minute).", "Android affiche ses propres écrans de création (environ une minute).")
+s("w_step2", "Sanctuary opens by itself inside the new space.", "Sanctuary s'ouvre tout seul dans le nouvel espace.")
+s("w_step3", "You choose a code and your protections.", "Tu choisis un code et tes protections.")
+s("w_why", "Why?", "Pourquoi ?")
+s("w_todo", "What can I do?", "Que faire ?")
+s("w_tip", "Good to know", "Bon à savoir")
+s("w_tip_private_space", "Android 15 and later have a built-in \"Private space\" (Settings > Security & privacy > Private space). It cannot be managed by Sanctuary, but it can hide apps behind a code too.",
+  "Android 15 et plus a un « Espace privé » intégré (Paramètres > Sécurité et confidentialité > Espace privé). Sanctuary ne peut pas le gérer, mais il cache lui aussi des apps derrière un code.")
+s("w_check_again", "Check again", "Vérifier à nouveau")
+s("w_open_accounts", "Open accounts settings", "Ouvrir les paramètres des comptes")
+s("w_open_storage", "Open storage settings", "Ouvrir les paramètres de stockage")
+s("w_open_vault", "Open my Sanctuary", "Ouvrir mon Sanctuary")
+s("w_existing_title", "This phone already has a work profile", "Ce téléphone a déjà un profil professionnel")
+s("w_existing_what", "Android allows only one work profile per phone, and it is already taken, often by your company's management app. Nothing has been changed on your phone.",
+  "Android n'autorise qu'un seul profil professionnel par téléphone, et la place est déjà prise, souvent par l'app de gestion de ton entreprise. Rien n'a été modifié sur ton téléphone.")
+s("w_existing_why", "This is an Android limit, not a Sanctuary one: one work profile, one manager. Sanctuary cannot share it or add a second one.",
+  "C'est une limite d'Android, pas de Sanctuary : un profil professionnel, un seul gestionnaire. Sanctuary ne peut ni le partager, ni en ajouter un deuxième.")
+s("w_existing_todo", "1. Open Settings > Accounts: the \"Work\" section shows who manages that profile.\n2. If you need it for your job, keep it: Sanctuary cannot live next to it.\n3. If it is no longer used, remove it from that section (its apps and data go with it).\n4. Come back here and tap \"Check again\".",
+  "1. Ouvre Paramètres > Comptes : la section « Travail » montre qui gère ce profil.\n2. S'il te sert pour le travail, garde-le : Sanctuary ne peut pas cohabiter avec lui.\n3. S'il ne sert plus, supprime-le depuis cette section (ses apps et ses données partent avec).\n4. Reviens ici et touche « Vérifier à nouveau ».")
+s("w_unsupported_title", "This phone does not support work profiles", "Ce téléphone ne gère pas les profils professionnels")
+s("w_unsupported_what", "Android on this phone has no work profile feature, so Sanctuary cannot create its space. Nothing has been changed.",
+  "Android, sur ce téléphone, n'a pas la fonction profil professionnel : Sanctuary ne peut donc pas créer son espace. Rien n'a été modifié.")
+s("w_unsupported_why", "The manufacturer turned this Android feature off. It is common on entry-level models and \"Go edition\" phones.",
+  "Le fabricant a désactivé cette fonction d'Android. C'est fréquent sur les modèles d'entrée de gamme et les téléphones « Android Go ».")
+s("w_unsupported_todo", "There is no setting to turn it back on. You can uninstall this app; Sanctuary works on most other Android phones.",
+  "Aucun réglage ne permet de la réactiver. Tu peux désinstaller cette app ; Sanctuary fonctionne sur la plupart des autres téléphones Android.")
+s("w_restricted_title", "Blocked by the phone's administrator", "Bloqué par l'administrateur du téléphone")
+s("w_restricted_what", "This phone is managed by an organisation (school, company…) that forbids adding a work profile. Nothing has been changed.",
+  "Ce téléphone est géré par une organisation (école, entreprise…) qui interdit d'ajouter un profil professionnel. Rien n'a été modifié.")
+s("w_restricted_why", "When a phone is managed, its administrator decides what can be added to it, and Android enforces it.",
+  "Quand un téléphone est géré, c'est son administrateur qui décide de ce qu'on peut y ajouter, et Android l'applique.")
+s("w_restricted_todo", "Ask the person or service that manages this phone, or use Sanctuary on a personal phone.",
+  "Demande à la personne ou au service qui gère ce téléphone, ou utilise Sanctuary sur un téléphone personnel.")
+s("w_refused_title", "Android refuses for now", "Android refuse pour l'instant")
+s("w_refused_what", "Android does not allow a work profile to be created right now, without giving a precise reason. Nothing has been changed.",
+  "Android n'autorise pas la création d'un profil professionnel pour le moment, sans donner de raison précise. Rien n'a été modifié.")
+s("w_refused_why", "• The phone is still finishing its own setup or an update.\n• You are not in the phone's main user (guest or secondary user).\n• The maximum number of users or profiles is reached.",
+  "• Le téléphone termine encore sa propre configuration ou une mise à jour.\n• Tu n'es pas sur l'utilisateur principal du téléphone (invité ou utilisateur secondaire).\n• Le nombre maximal d'utilisateurs ou de profils est atteint.")
+s("w_refused_todo", "1. Switch to the phone's main user if needed.\n2. Restart the phone.\n3. Come back here and tap \"Check again\".",
+  "1. Passe sur l'utilisateur principal du téléphone si besoin.\n2. Redémarre le téléphone.\n3. Reviens ici et touche « Vérifier à nouveau ».")
+s("w_failed_what", "Android stopped before the end. Nothing has been changed on your phone.",
+  "Android s'est arrêté avant la fin. Rien n'a été modifié sur ton téléphone.")
+s("w_failed_why", "• You tapped Cancel or Back during the creation.\n• Not enough free storage: about 500 MB is needed (free now: %1$s).\n• The screen locked or the phone restarted during the creation.",
+  "• Tu as touché Annuler ou Retour pendant la création.\n• Pas assez d'espace libre : il faut environ 500 Mo (libre actuellement : %1$s).\n• L'écran s'est verrouillé ou le téléphone a redémarré pendant la création.")
+s("w_failed_todo", "1. Free some storage if needed.\n2. Keep the screen on for about a minute.\n3. Tap \"Try again\" and follow Android's screens to the end.",
+  "1. Libère de l'espace si besoin.\n2. Garde l'écran allumé pendant environ une minute.\n3. Touche « Réessayer » et suis les écrans d'Android jusqu'au bout.")
+s("w_started_what", "Android is finishing the creation. Sanctuary will open by itself inside the new space in a few seconds.",
+  "Android termine la création. Sanctuary va s'ouvrir tout seul dans le nouvel espace dans quelques secondes.")
+s("w_started_todo", "If nothing opens, look for the Sanctuary icon with a small briefcase, in the \"Work\" tab of your app list.",
+  "Si rien ne s'ouvre, cherche l'icône Sanctuary avec une petite mallette, dans l'onglet « Travail » de ta liste d'apps.")
+s("w_already_what", "Your Sanctuary already exists. This copy, in your personal space, was only needed to create it.",
+  "Ton Sanctuary existe déjà. Cette copie, dans ton espace personnel, ne servait qu'à le créer.")
+s("w_already_todo", "Open it with the button below, or from the icon with a small briefcase in the \"Work\" tab of your app list. You can uninstall this copy: the Sanctuary inside the private space stays.",
+  "Ouvre-le avec le bouton ci-dessous, ou depuis l'icône avec une petite mallette dans l'onglet « Travail » de ta liste d'apps. Tu peux désinstaller cette copie : le Sanctuary de l'espace privé reste.")
+s("ob_find_body", "Every app inside Sanctuary shows a small briefcase on its icon. On most phones they are grouped in the \"Work\" tab of the app list, with a switch to pause the whole space. Sanctuary itself is there too.",
+  "Chaque app de Sanctuary porte une petite mallette sur son icône. Sur la plupart des téléphones, elles sont réunies dans l'onglet « Travail » de la liste des apps, avec un interrupteur pour mettre tout l'espace en pause. Sanctuary lui-même s'y trouve aussi.")
+s("ob_sc_body", "To lock fast: long-press the Sanctuary icon and choose \"Lock\", or add the quick settings tile from the Home checklist. You can also turn on a notification and automatic re-lock in Settings.",
+  "Pour verrouiller vite : appui long sur l'icône Sanctuary puis « Verrouiller », ou ajoute la tuile des réglages rapides depuis la liste de contrôle de l'Accueil. Tu peux aussi activer une notification et le re-verrouillage automatique dans Réglages.")
+s("ob_next1", "Give Sanctuary its own code.", "Donne à Sanctuary son propre code.")
+s("ob_next2", "Apply the recommended protections in one tap.", "Applique les protections conseillées en un geste.")
+s("ob_next3", "Add your apps: Play Store or copy from your personal side.", "Ajoute tes apps : Play Store ou copie depuis ton côté personnel.")
+s("sc_lock", "Lock", "Verrouiller")
+s("sc_lock_long", "Lock Sanctuary now", "Verrouiller Sanctuary maintenant")
+s("sc_apps", "Apps", "Apps")
+s("sc_apps_long", "Sanctuary apps", "Apps de Sanctuary")
+s("sc_protections", "Protections", "Protections")
+s("sc_protections_long", "Sanctuary protections", "Protections de Sanctuary")
+s("faq_why_q", "Why a work profile rather than a vault app?", "Pourquoi un profil professionnel plutôt qu'une app coffre-fort ?")
+s("faq_why_a", "A vault app can only hide what is inside itself. A work profile is separated by Android: its apps are real apps with their own accounts and notifications, its storage has its own encryption key, and the whole space can be paused or erased at once.",
+  "Une app coffre-fort ne peut cacher que ce qui est à l'intérieur d'elle-même. Un profil professionnel est séparé par Android : ses apps sont de vraies apps avec leurs propres comptes et notifications, son stockage a sa propre clé de chiffrement, et tout l'espace peut être mis en pause ou effacé d'un coup.")
+s("faq_shortcuts_q", "What are the quickest ways to lock?", "Quels sont les moyens les plus rapides de verrouiller ?")
+s("faq_shortcuts_a", "Long-press the Sanctuary icon > Lock; the \"Lock Sanctuary\" quick settings tile; the quick-lock notification; or let the automatic re-lock do it after a few minutes (Settings).",
+  "Appui long sur l'icône Sanctuary > Verrouiller ; la tuile « Verrouiller Sanctuary » des réglages rapides ; la notification de verrouillage rapide ; ou laisser le re-verrouillage automatique le faire après quelques minutes (Réglages).")
+s("faq_errors_q", "Sanctuary cannot be created: what does it mean?", "Sanctuary ne peut pas être créé : qu'est-ce que ça veut dire ?")
+s("faq_errors_a", "The most common cause is a work profile already on the phone (from a company): Android allows only one. Some manufacturers also turn the feature off, and managed phones can forbid it. The first screen of Sanctuary on your personal side says which case applies and what to do.",
+  "La cause la plus fréquente est un profil professionnel déjà présent (celui d'une entreprise) : Android n'en autorise qu'un. Certains fabricants désactivent aussi la fonction, et un téléphone géré peut l'interdire. Le premier écran de Sanctuary côté personnel dit quel cas s'applique et quoi faire.")
 
 def esc(t):
     t = html.escape(t, quote=False).replace("'", "\\'").replace('"', '\\"')
