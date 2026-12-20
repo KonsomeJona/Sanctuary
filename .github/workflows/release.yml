@@ -64,6 +64,13 @@ jobs:
           (cd out && sha256sum *.apk > SHA256SUMS.txt)  # seul l'APK est joint à la release
           rm -f "$RUNNER_TEMP/upload.jks"
 
+      - name: AAB pour Google Play (artefact du workflow, gardé 30 jours)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanctuary-${{ steps.v.outputs.name }}-aab
+          path: out/Sanctuary-${{ steps.v.outputs.name }}.aab
+          retention-days: 30
+
       - name: Release GitHub
         env:
           GH_TOKEN: ${{ github.token }}
