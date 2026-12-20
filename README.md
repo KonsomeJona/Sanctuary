@@ -8,7 +8,7 @@ Apps you put in Sanctuary have their own accounts, data and settings. They canno
 <img src="docs/screenshots/01-two-spaces.png" width="200"> <img src="docs/screenshots/05-home.png" width="200"> <img src="docs/screenshots/06-protections.png" width="200"> <img src="docs/screenshots/07-apps.png" width="200">
 </p>
 
-**Trailer:** [watch on YouTube](https://www.youtube.com/watch?v=T_6Ov39RY9k) (40 s).
+**Videos (French):** [presentation](https://www.youtube.com/watch?v=ptNJq82yxOc) · [tutorial](https://www.youtube.com/watch?v=IZOIv0LTehw) · [trailer](https://www.youtube.com/watch?v=T_6Ov39RY9k). The tutorial is also built into the app, in English and French (Home > Watch the video tutorial).
 
 ## Features
 
