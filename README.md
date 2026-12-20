@@ -8,6 +8,8 @@ Apps you put in Sanctuary have their own accounts, data and settings. They canno
 <img src="docs/screenshots/01-two-spaces.png" width="200"> <img src="docs/screenshots/05-home.png" width="200"> <img src="docs/screenshots/06-protections.png" width="200"> <img src="docs/screenshots/07-apps.png" width="200">
 </p>
 
+**Trailer:** [watch on YouTube](https://www.youtube.com/watch?v=T_6Ov39RY9k) (40 s).
+
 ## Features
 
 - **Real separation, enforced by Android.** Sanctuary creates and manages a work profile (it is its profile owner). Each profile has its own storage, encrypted with its own key, its own accounts and its own settings.
