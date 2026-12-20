@@ -339,7 +339,7 @@ fun FindItArt(workTab: String) {
             }
         }
         Spacer(Modifier.height(14.dp))
-        Box(Modifier.scale(glow)) { AppDot(Icons.Outlined.Lock, true, c.primary, c.primaryContainer, true) }
+        Box(Modifier.graphicsLayer { scaleX = glow.value; scaleY = glow.value }) { AppDot(Icons.Outlined.Lock, true, c.primary, c.primaryContainer, true) }
     }
 }
 

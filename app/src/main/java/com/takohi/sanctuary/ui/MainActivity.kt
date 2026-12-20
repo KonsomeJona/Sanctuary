@@ -43,6 +43,7 @@ import com.takohi.sanctuary.ui.screens.HomeScreen
 import com.takohi.sanctuary.ui.screens.OnboardingScreen
 import com.takohi.sanctuary.ui.screens.ProtectionsScreen
 import com.takohi.sanctuary.ui.screens.SettingsScreen
+import com.takohi.sanctuary.ui.screens.TutorialScreen
 import com.takohi.sanctuary.ui.theme.SanctuaryTheme
 
 enum class Tab(val label: Int, val icon: ImageVector) {
