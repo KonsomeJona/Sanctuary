@@ -64,8 +64,6 @@ s("ob_title", "Your Sanctuary is ready", "Ton Sanctuary est prêt")
 s("ob_body", "You are now inside your private space. Here is how to find your way around.", "Tu es maintenant dans ton espace privé. Voici comment t'y retrouver.")
 s("ob_badge_title", "The briefcase badge", "Le badge en forme de mallette")
 s("ob_next_title", "Three things to do now", "Trois choses à faire maintenant")
-s("ob_next_body", "1. Give Sanctuary its own code (Home > checklist).\n2. Apply the recommended protections in one tap.\n3. Choose how locking works: hide the apps or pause them (Settings).",
-  "1. Donne à Sanctuary son propre code (Accueil > liste de contrôle).\n2. Applique les protections conseillées en un geste.\n3. Choisis comment le verrouillage fonctionne : masquer les apps ou les mettre en pause (Réglages).")
 s("ob_start", "Let's go", "C'est parti")
 
 # --- Onglets / accueil

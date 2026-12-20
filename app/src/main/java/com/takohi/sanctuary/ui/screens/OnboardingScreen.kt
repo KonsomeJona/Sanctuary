@@ -29,7 +29,7 @@ fun OnboardingScreen(@Suppress("UNUSED_PARAMETER") vault: Vault, onDone: () -> U
                 WizardPage(R.string.ob_title, R.string.ob_body, { SuccessArt() }),
                 WizardPage(R.string.ob_badge_title, R.string.ob_find_body, { FindItArt(workTab) }),
                 WizardPage(R.string.w_sc_title, R.string.ob_sc_body, { ShortcutsArt(shortcuts) }),
-                WizardPage(R.string.ob_next_title, R.string.ob_next_body, { StepsArt(next) }),
+                WizardPage(R.string.ob_next_title, null, { StepsArt(next) }),
             ), R.string.ob_start, onDone)
         }
     }

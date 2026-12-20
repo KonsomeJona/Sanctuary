@@ -47,7 +47,6 @@
     <string name="ob_body">You are now inside your private space. Here is how to find your way around.</string>
     <string name="ob_badge_title">The briefcase badge</string>
     <string name="ob_next_title">Three things to do now</string>
-    <string name="ob_next_body">1. Give Sanctuary its own code (Home &gt; checklist).\n2. Apply the recommended protections in one tap.\n3. Choose how locking works: hide the apps or pause them (Settings).</string>
     <string name="ob_start">Let\'s go</string>
     <string name="tab_home">Home</string>
     <string name="tab_apps">Apps</string>

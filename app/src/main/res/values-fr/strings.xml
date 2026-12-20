@@ -44,7 +44,6 @@
     <string name="ob_body">Tu es maintenant dans ton espace privé. Voici comment t\'y retrouver.</string>
     <string name="ob_badge_title">Le badge en forme de mallette</string>
     <string name="ob_next_title">Trois choses à faire maintenant</string>
-    <string name="ob_next_body">1. Donne à Sanctuary son propre code (Accueil &gt; liste de contrôle).\n2. Applique les protections conseillées en un geste.\n3. Choisis comment le verrouillage fonctionne : masquer les apps ou les mettre en pause (Réglages).</string>
     <string name="ob_start">C\'est parti</string>
     <string name="tab_home">Accueil</string>
     <string name="tab_apps">Apps</string>
