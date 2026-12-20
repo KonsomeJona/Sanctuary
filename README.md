@@ -10,6 +10,12 @@ Apps you put in Sanctuary have their own accounts, data and settings. They canno
 
 **Videos (French):** [presentation](https://www.youtube.com/watch?v=ptNJq82yxOc) · [tutorial](https://www.youtube.com/watch?v=IZOIv0LTehw) · [trailer](https://www.youtube.com/watch?v=T_6Ov39RY9k). The tutorial is also built into the app, in English and French (Home > Watch the video tutorial).
 
+## Video tutorial
+
+[![Sanctuary video tutorial: install and use your private space (French, 1 min 27 s)](docs/tutorial-video.png)](https://www.youtube.com/watch?v=IZOIv0LTehw)
+
+Click the image to watch it on YouTube. The same tutorial is built into the app, in English and French: Home > Watch the video tutorial, or Help.
+
 ## Features
 
 - **Real separation, enforced by Android.** Sanctuary creates and manages a work profile (it is its profile owner). Each profile has its own storage, encrypted with its own key, its own accounts and its own settings.
