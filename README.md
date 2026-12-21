@@ -4,9 +4,13 @@
 
 Apps you put in Sanctuary have their own accounts, data and settings. They cannot see your personal apps, photos or files, and your personal apps cannot see them. Lock the whole space, and hide or pause its apps, in one tap.
 
-<p>
-<img src="docs/screenshots/01-two-spaces.png" width="200"> <img src="docs/screenshots/05-home.png" width="200"> <img src="docs/screenshots/06-protections.png" width="200"> <img src="docs/screenshots/07-apps.png" width="200">
-</p>
+## Screenshots
+
+| Walkthrough | | | |
+|---|---|---|---|
+| <img src="docs/screenshots/01-two-spaces.png" width="180"> | <img src="docs/screenshots/02-how-it-works.png" width="180"> | <img src="docs/screenshots/03-why.png" width="180"> | <img src="docs/screenshots/04-lock.png" width="180"> |
+| **Inside Sanctuary** | | | |
+| <img src="docs/screenshots/05-home.png" width="180"> | <img src="docs/screenshots/06-protections.png" width="180"> | <img src="docs/screenshots/07-apps.png" width="180"> | <img src="docs/screenshots/08-settings.png" width="180"> |
 
 **Videos:** [presentation](https://www.youtube.com/watch?v=q-Z5aTLoxX8) · [tutorial](https://www.youtube.com/watch?v=i2EqpPxSqt0).
 
@@ -28,14 +32,6 @@ Click the image to watch it on YouTube. The same tutorial is built into the app 
 - English and French. Android 7.0 (API 24) to Android 16.
 
 Android allows only one work profile per phone: if an employer already manages one, Sanctuary cannot create its own.
-
-## Screenshots
-
-| Walkthrough | | | |
-|---|---|---|---|
-| <img src="docs/screenshots/01-two-spaces.png" width="180"> | <img src="docs/screenshots/02-how-it-works.png" width="180"> | <img src="docs/screenshots/03-why.png" width="180"> | <img src="docs/screenshots/04-lock.png" width="180"> |
-| **Inside Sanctuary** | | | |
-| <img src="docs/screenshots/05-home.png" width="180"> | <img src="docs/screenshots/06-protections.png" width="180"> | <img src="docs/screenshots/07-apps.png" width="180"> | <img src="docs/screenshots/08-settings.png" width="180"> |
 
 ## Download
 
