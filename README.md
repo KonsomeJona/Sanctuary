@@ -8,13 +8,13 @@ Apps you put in Sanctuary have their own accounts, data and settings. They canno
 <img src="docs/screenshots/01-two-spaces.png" width="200"> <img src="docs/screenshots/05-home.png" width="200"> <img src="docs/screenshots/06-protections.png" width="200"> <img src="docs/screenshots/07-apps.png" width="200">
 </p>
 
-**Videos (French):** [presentation](https://www.youtube.com/watch?v=ptNJq82yxOc) · [tutorial](https://www.youtube.com/watch?v=IZOIv0LTehw) · [trailer](https://www.youtube.com/watch?v=T_6Ov39RY9k). The tutorial is also built into the app, in English and French (Home > Watch the video tutorial).
+**Videos:** [presentation](https://www.youtube.com/watch?v=q-Z5aTLoxX8) · [tutorial](https://www.youtube.com/watch?v=i2EqpPxSqt0).
 
 ## Video tutorial
 
-[![Sanctuary video tutorial: install and use your private space (French, 1 min 27 s)](docs/tutorial-video.png)](https://www.youtube.com/watch?v=IZOIv0LTehw)
+[![Sanctuary video tutorial: set up and use your private space (1 min 47 s)](docs/tutorial-video.png)](https://www.youtube.com/watch?v=i2EqpPxSqt0)
 
-Click the image to watch it on YouTube. The same tutorial is built into the app, in English and French: Home > Watch the video tutorial, or Help.
+Click the image to watch it on YouTube. The same tutorial is built into the app (Home > Watch the video tutorial, or Help). Videos and screenshots are in English; the app itself is in English and French.
 
 ## Features
 
