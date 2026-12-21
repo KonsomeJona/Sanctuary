@@ -4,8 +4,8 @@ apply plugin: 'kotlin-kapt'
 apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 
 // Version : -PversionName=2.1.0 -PversionCode=20100 (la CI les déduit du tag vX.Y.Z), sinon valeurs ci-dessous.
-def appVersionName = project.findProperty('versionName') ?: '2.0.0'
-def appVersionCode = (project.findProperty('versionCode') ?: '20000') as Integer
+def appVersionName = project.findProperty('versionName') ?: '2.0.2'
+def appVersionCode = (project.findProperty('versionCode') ?: '2.0.2') as Integer
 
 android {
     namespace 'com.takohi.sanctuary'
